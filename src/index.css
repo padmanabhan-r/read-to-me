@@ -1,22 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --color-light: #ffffff;
-  --color-dark: #171717;
+  --color-paper: #fdf8ef;
+  --color-card: #fffdf8;
+  --color-ink: #2e2418;
+  --color-soft: #75685a;
+  --color-line: #eadfcd;
+  --color-sun: #f5b83d;
+  --color-glow: #ffe4a3;
+  --color-leaf: #2f7d5b;
+  --color-sky: #3d6fb6;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-story: "Andika", "Nunito", ui-sans-serif, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    color: var(--color-light);
-    background: var(--color-dark);
-    font-family: Arial, Helvetica, sans-serif;
-  }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: light) {
-  body {
-    color: var(--color-dark);
-    background: var(--color-light);
-    font-family: Arial, Helvetica, sans-serif;
-  }
+/* A word lights up as it is read, then settles to a soft glow. */
+@keyframes lit {
+  from { background-color: var(--color-sun); }
+  to { background-color: var(--color-glow); }
+}
+.word-read {
+  background-color: var(--color-glow);
+  animation: lit 0.6s ease-out;
+}
+.word-next {
+  box-shadow: inset 0 -0.18em 0 var(--color-sun);
+}
+
+@keyframes pop {
+  0% { transform: translateY(12px) scale(0.9); opacity: 0; }
+  15% { transform: translateY(0) scale(1.04); opacity: 1; }
+  25% { transform: scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.nudge-pop {
+  animation: pop 4.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-read, .nudge-pop { animation: none; }
 }

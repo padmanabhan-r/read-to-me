@@ -8,13 +8,27 @@
  * @module
  */
 
+import type * as crons from "../crons.js";
+import type * as limits from "../limits.js";
+import type * as presence from "../presence.js";
+import type * as rooms from "../rooms.js";
+import type * as stories from "../stories.js";
+import type * as voice from "../voice.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  crons: typeof crons;
+  limits: typeof limits;
+  presence: typeof presence;
+  rooms: typeof rooms;
+  stories: typeof stories;
+  voice: typeof voice;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
@@ -42,4 +56,7 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  presence: import("@convex-dev/presence/_generated/component.js").ComponentApi<"presence">;
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
+};
