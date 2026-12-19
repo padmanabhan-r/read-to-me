@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { errorText } from "./lib/memberKey";
+import { StoryPicture } from "./lib/pictures";
 import { StoryPage } from "./StoryPage";
 import type { JoinedRoom } from "./Room";
 
@@ -45,6 +46,7 @@ export function Listener({
       </p>
 
       <div className="mt-6 rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
+        {room.page === 0 && <StoryPicture storyId={story.id} className="mb-6" />}
         <StoryPage
           text={story.pages[room.page]}
           read={room.word}

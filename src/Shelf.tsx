@@ -4,6 +4,7 @@ import { api } from "../convex/_generated/api";
 import { errorText } from "./lib/memberKey";
 import { dayLabel, wordsPerMinute } from "./lib/progress";
 import type { JoinedRoom } from "./Room";
+import { StoryPicture } from "./lib/pictures";
 
 // The family's bookshelf: the reader picks tonight's story; anyone in the room
 // can bring in a new one for next time.
@@ -45,6 +46,7 @@ export function Shelf({ code, memberKey, room }: { code: string; memberKey: stri
               onClick={() => void open(s.id)}
               disabled={opening !== null}
             >
+              <StoryPicture storyId={s.id} className="mb-3" />
               <span className="block text-lg leading-snug font-bold">{s.title}</span>
               <span className="mt-1 block text-sm text-soft">{s.author}</span>
               <span className="mt-2 block text-sm text-soft">
@@ -53,6 +55,7 @@ export function Shelf({ code, memberKey, room }: { code: string; memberKey: stri
             </button>
           ) : (
             <div key={s.id} className="rounded-xl border-2 border-ink/35 bg-card p-4">
+              <StoryPicture storyId={s.id} className="mb-3" />
               <span className="block text-lg leading-snug font-bold">{s.title}</span>
               <span className="mt-1 block text-sm text-soft">{s.author}</span>
               <span className="mt-2 block text-sm text-soft">{s.pages} pages</span>

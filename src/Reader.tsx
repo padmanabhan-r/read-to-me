@@ -4,6 +4,7 @@ import { api } from "../convex/_generated/api";
 import { follow, keyTerms, pageWords } from "./lib/follow";
 import { bareWord } from "./lib/progress";
 import { useListening } from "./lib/useListening";
+import { StoryPicture } from "./lib/pictures";
 import { StoryPage } from "./StoryPage";
 import { GrownUpConsent } from "./Consent";
 import { useConsent } from "./lib/consent";
@@ -166,6 +167,7 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
       </div>
 
       <div className="relative mt-6 rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
+        {page === 0 && <StoryPicture storyId={story.id} className="mb-6" />}
         <StoryPage text={story.pages[page]} read={word} showNext={on} />
         <Nudges code={code} memberKey={memberKey} />
       </div>

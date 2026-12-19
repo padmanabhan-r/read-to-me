@@ -5,6 +5,7 @@ import { errorText } from "./lib/memberKey";
 import { minutesLabel, paceChange, wordsPerMinute } from "./lib/progress";
 import { Cheers } from "./Listener";
 import type { JoinedRoom } from "./Room";
+import { StoryPicture } from "./lib/pictures";
 
 // After the last word: what the reader did, on every screen in the room.
 export function ProgressCard({ code, memberKey, room }: { code: string; memberKey: string; room: JoinedRoom }) {
@@ -32,6 +33,7 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-8 sm:py-12">
       <div className="rounded-xl bg-glow p-6 sm:p-10">
+        <StoryPicture storyId={reading.storyId} className="mb-5 max-w-md" />
         <p className="text-lg font-bold">The end!</p>
         <h1 className="mt-1 text-3xl leading-tight font-extrabold sm:text-4xl">
           {room.readerName} read {reading.title}
