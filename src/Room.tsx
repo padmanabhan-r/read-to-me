@@ -110,6 +110,12 @@ function RoomBar({
             {here.length ? `${here.map((m) => m.name).join(", ")} ${here.length > 1 ? "are" : "is"} here` : "Nobody else here yet"}
           </p>
         )}
+        {presenceLoaded && isReader && !here.length && (
+          <p className="order-last basis-full text-ink">
+            {room.readerName} reads aloud here. Tap Invite to send Grandma the link: on her phone she follows every
+            word, and can tap one to help.
+          </p>
+        )}
         <div className="ml-auto flex flex-wrap items-center gap-2">
           {voice.state === "on" ? (
             <button className="h-11 rounded-xl bg-leaf px-4 font-bold text-white" onClick={voice.stop} aria-pressed>

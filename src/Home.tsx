@@ -154,7 +154,7 @@ export function Home() {
 
         <form className="at-form" onSubmit={submit}>
           <label className="at-label" htmlFor="reader-name">
-            Who's reading?
+            Your child's name
           </label>
           <input
             id="reader-name"
@@ -165,6 +165,7 @@ export function Home() {
             autoComplete="off"
             maxLength={40}
             required
+            aria-describedby="reader-name-hint"
           />
           <button type="submit" className="at-button" disabled={busy || grownUp.loading}>
             {busy ? "Opening the book…" : "Make a reading room"}
@@ -174,7 +175,7 @@ export function Home() {
               {error}
             </p>
           ) : (
-            <p className="at-note">Grown-ups sign in once. Grandma just opens the link.</p>
+            <p id="reader-name-hint" className="at-note">They read aloud on this screen. Then you send Grandma a link.</p>
           )}
         </form>
 

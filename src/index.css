@@ -154,7 +154,7 @@ a { text-underline-offset: 0.18em; }
   .book .at-phone { margin: 24.6% 0 0 21.8%; width: 8%; font-size: 1.3cqw; }
   .book .at-form { order: 5; width: auto; margin-top: 24px; }
   .book .at-label { margin: 0 0 8px; height: auto; font-size: 19px; line-height: 1.3; }
-  .book .at-input { height: 54px; padding: 0 16px; font-size: 19px; border-width: 2px; border-radius: 10px; }
+    .book .at-input { height: 54px; padding: 0 16px; font-size: 19px; border-width: 2px; border-radius: 10px; }
   .book .at-button { margin-top: 10px; height: 58px; padding: 0; font-size: 21px; border-radius: 12px; }
   .book .at-note, .book .at-error { margin-top: 10px; font-size: 16px; line-height: 1.4; }
   .book .at-rule { order: 6; width: auto; margin: 36px 0 0; border-top-width: 2px; }
