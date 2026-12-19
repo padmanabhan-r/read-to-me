@@ -44,8 +44,8 @@ You should see `Tests  19 passed (19)`. This needs no accounts.
 npx convex dev --once
 ```
 
-The first time, this asks you to sign in to Convex in your browser, then asks you to create a new project: choose a
-name, for example `read-to-me`. It then:
+The first time, this asks you to sign in to Convex in your browser, then sets up a new project: pick your team if you
+have more than one, choose a name such as `read-to-me`, and choose **cloud deployment**. It then:
 
 - creates a dev deployment and writes `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` to `.env.local`;
 - sees the `authKit` section in `convex.json` and sets up a WorkOS environment for grown-up sign-in, with
