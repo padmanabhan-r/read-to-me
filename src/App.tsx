@@ -2,6 +2,15 @@ import { Home } from "./Home";
 import { Room } from "./Room";
 import { useGrownUp } from "./lib/grownUp";
 import { Wordmark } from "./Wordmark";
+import { rememberedRooms } from "./lib/memberKey";
+
+// Opened from a phone's home screen (the manifest starts at /?app): go straight back to the last reading room this
+// phone was in, so a grandparent lands in the room, not on the home page. Without one, show the home page.
+if (window.location.pathname === "/" && new URLSearchParams(window.location.search).has("app")) {
+  const last = rememberedRooms()[0];
+  if (last) window.location.replace(`/r/${last.code}`);
+  else window.history.replaceState(null, "", "/");
+}
 
 export default function App() {
   const match = window.location.pathname.match(/^\/r\/([a-z0-9]+)\/?$/);

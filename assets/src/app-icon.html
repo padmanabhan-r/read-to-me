@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- The home-screen icon: the favicon's open book and heart, full bleed so Android can mask it and iOS can round it.
+     Rendered by assets/src/app-icons.sh into public/icons/. ?pad=0.62 sets how much of the square the book fills. -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: 100vw; height: 100vh; background: #1534a5; overflow: hidden; }
+  svg { position: absolute; inset: 0; margin: auto; }
+</style></head><body>
+<svg id="b" viewBox="9 13 46 40"><path d="M11 19c7-3 14-3 21 2v28c-7-5-14-5-21-2z" fill="#f8f5e7"/><path d="M53 19c-7-3-14-3-21 2v28c7-5 14-5 21-2z" fill="#f8f5e7"/><path d="M42 26.5c1.6-2.6 6-2 6 1.3 0 2.7-3.6 5-6 7-2.4-2-6-4.3-6-7 0-3.3 4.4-3.9 6-1.3z" fill="#f2207c"/></svg>
+<script>const f = +(new URLSearchParams(location.search).get("pad") || 0.62); const s = document.getElementById("b");
+s.style.width = f * 100 + "vmin"; s.style.height = f * 100 * 40 / 46 + "vmin";</script>
+</body></html>

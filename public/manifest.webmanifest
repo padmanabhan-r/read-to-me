@@ -1,0 +1,32 @@
+{
+  "name": "Read To Me",
+  "short_name": "Read To Me",
+  "description": "A child reads a story aloud and each word lights up as they say it, on their screen and on a grandparent's far away.",
+  "id": "/",
+  "start_url": "/?app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8f5e7",
+  "theme_color": "#f8f5e7",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
