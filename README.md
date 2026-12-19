@@ -68,53 +68,91 @@ The [build log](hackathon.md) names the files that prove each partner.
 
 1. **A grown-up makes a room.** They sign in with WorkOS, type who's reading, and get a reading room with its own
    link. Their rooms are kept for them, so next time they are one tap away.
+
+<img src="assets/screens/home.jpg" width="100%" alt="The home page: an open picture book. On the left page a child reads to a tablet at bedtime; on the right, Grandma follows the same line on her phone in the morning. The line of the story lights up word by word on both pages. Below, the form to make a reading room and three steps." />
+
 2. **Grandma opens the link.** She says what the child calls her, and she's in. No account, no app to install. Both
-   screens show who else is there.
+   screens show who else is there, and Grandma sees the same bookshelf.
 
-<img src="assets/screens/home.jpg" width="100%" alt="The home page: an open picture book. On the left page a child reads to a tablet at bedtime; on the right, Grandma follows the same line on her phone in the morning. Below, the form to make a reading room and three steps." />
+<table>
+  <tr>
+    <th width="50%">Grandma's invitation</th>
+    <th width="50%">Sam's bookshelf, on her phone</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="assets/screens/join.jpg" width="300" alt="On a phone: You're invited to Sam's reading room. What does Sam call you? A name box and a Come in button." /></td>
+    <td valign="top"><img src="assets/screens/grandma-shelf.jpg" width="300" alt="Grandma's phone showing Sam's bookshelf: three stories, and a box to bring one in from a web page." /></td>
+  </tr>
+</table>
 
-3. **Pick a story from the shelf.** Three public-domain stories are built in. A grown-up can also paste a link to a
+3. **Pick a story, or bring one in.** Three public-domain stories are built in. A grown-up can paste a link to a
    story on the web, and Firecrawl brings it in as short pages to read aloud.
-4. **Read aloud.** After a grown-up agrees on a short consent panel, the child's voice streams to AssemblyAI. Each
-   word lights up as it is said, the page turns by itself, and the same page lights up live on Grandma's phone.
 
 <table>
   <tr>
-    <th width="66%">The child's screen</th>
-    <th width="34%">Grandma's phone</th>
+    <th width="50%">Paste a link</th>
+    <th width="50%">The story joins the shelf</th>
   </tr>
   <tr>
-    <td valign="top"><img width="100%" src="assets/screens/reading-child.jpg" alt="The reader's screen on a laptop, page 3 of The Lion and the Mouse, with the words read so far lit in pink and the next word underlined." /></td>
-    <td valign="top"><img src="assets/screens/reading-grandma.jpg" width="300" alt="Grandma's phone showing the same page with the same words lit, cheer buttons below." /></td>
+    <td valign="top"><img src="assets/screens/import-link.jpg" width="100%" alt="The bookshelf on a laptop, with a Wikisource link to The Story of the Three Little Pigs pasted into the box." /></td>
+    <td valign="top"><img src="assets/screens/import-done.jpg" width="100%" alt="The bookshelf now has a new card first: The Story of the Three Little Pigs, added by Sam, 23 pages." /></td>
   </tr>
 </table>
 
-5. **Help and cheers.** Grandma taps a tricky word and it appears big on the child's screen. She can send a cheer.
-   Turn on talking and the two hear each other, voice going straight between their browsers.
+4. **Read aloud.** A grown-up reads a short panel and agrees before the microphone turns on. Then the child's voice
+   streams to AssemblyAI, each word lights up as it is said, and the page turns by itself.
+
+<table>
+  <tr>
+    <th width="50%">A grown-up says yes first</th>
+    <th width="50%">Then the words light up</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="assets/screens/consent.jpg" width="100%" alt="The first page of The Lion and the Mouse, with a panel below: For a grown-up, before the microphone turns on, three plain points, and a button: I'm a grown-up. Start listening." /></td>
+    <td valign="top"><img src="assets/screens/reading-child.jpg" width="100%" alt="Page 3 of The Lion and the Mouse on the reader's laptop: the words read so far are lit in pink and the next word is underlined." /></td>
+  </tr>
+</table>
+
+5. **Grandma follows, helps and cheers.** The same page lights up live on her phone. She taps a tricky word and it
+   pops up big on the child's screen. She can send a cheer, and with talking on the two hear each other, the voice
+   going straight between their browsers.
+
+<table>
+  <tr>
+    <th width="34%">Grandma's phone, live</th>
+    <th width="66%">A word from Grandma</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="assets/screens/reading-grandma.jpg" width="300" alt="Grandma's phone showing the same page with the same words lit, and cheer buttons below." /></td>
+    <td valign="top"><img src="assets/screens/help-word.jpg" width="100%" alt="The reader's screen with a word shown big at the top: Grandma says this word is Pardon." /></td>
+  </tr>
+</table>
+
 6. **A card at the end.** Both screens show the words read aloud, the minutes, the pace, and the words to practise.
-   The room's shelf keeps a history of every story read.
+   The shelf keeps a history of every story read.
 
 <table>
   <tr>
-    <th width="50%">A word from Grandma</th>
-    <th width="50%">The end of the story</th>
+    <th width="66%">The end, on Sam's screen</th>
+    <th width="34%">And on Grandma's phone</th>
   </tr>
   <tr>
-    <td valign="top"><img width="100%" src="assets/screens/help-word.jpg" alt="Grandma says this word is Pardon: the word shown big on the reader's screen." /></td>
-    <td valign="top"><img width="100%" src="assets/screens/card-child.jpg" alt="The progress card: Sam read The Lion and the Mouse, 184 words read aloud, 1 minute, 145 words a minute, words to practise Pardon and tickled." /></td>
+    <td valign="top"><img src="assets/screens/card-child.jpg" width="100%" alt="The progress card: Sam read The Lion and the Mouse, 184 words read aloud, 1 minute, 146 words a minute, words to practise Pardon and tickled, and buttons to read it again or pick another story." /></td>
+    <td valign="top"><img src="assets/screens/card-grandma.jpg" width="300" alt="The same progress card on Grandma's phone, with cheer buttons below: Tell Sam how they did." /></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <th width="66%">The family bookshelf</th>
+    <th width="66%">Reading so far</th>
     <th width="34%">The home page on a phone</th>
   </tr>
   <tr>
-    <td valign="top"><img width="100%" src="assets/screens/shelf.jpg" alt="The bookshelf: What shall we read, Sam? Three story cards and a box to bring a story in from a web page." /></td>
-    <td valign="top"><img src="assets/screens/home-phone.jpg" width="300" alt="The home page on a phone, with the book's pages stacked." /></td>
+    <td valign="top"><img src="assets/screens/history.jpg" width="100%" alt="The bookshelf with a history below: Reading so far. This week: 1 story, 184 words read aloud. The Lion and the Mouse, today, finished, 146 words a minute." /></td>
+    <td valign="top"><img src="assets/screens/home-phone.jpg" width="300" alt="The home page on a phone: Grandma can hear Sam read tonight, with the story line and the drawings stacked." /></td>
   </tr>
 </table>
+
 
 ## Real runs
 
@@ -128,6 +166,8 @@ aloud into the reader's microphone, the other was a phone-sized grandparent's sc
 | Reading history | Live site | "This week: 1 story, 184 words read aloud" on the shelf afterwards |
 | Talking | Dev deployment | Voice connected both ways; audio arrived at both browsers (6,685 and 9,588 bytes in the first 2 seconds) |
 | Error reports | Live site | A test error from the page reached Sentry (HTTP 200) |
+| Bringing in a story | Dev deployment | A Wikisource link to The Story of the Three Little Pigs arrived on the shelf as 23 pages |
+| Steady story line | Live site and local build | While the home page's story line lit up word by word, no word moved: 390 px on the live site; 360, 390 and 1440 px locally |
 | Unit tests | Local | 19 pass: word matching and story cleaning (`npm test`) |
 
 ## The tech, part by part
