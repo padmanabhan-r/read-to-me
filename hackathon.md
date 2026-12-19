@@ -1,0 +1,47 @@
+# Hackathon log
+
+- **Project:** Read To Me
+- **Event:** Build Break
+- **What it does:** A child reads a story aloud and each word lights up as they say it, on their screen and on the screen of a grandparent far away, who can cheer and help with a tricky word.
+- **Live app:** not deployed
+- **Repo:** private
+- **Frontend:** not deployed
+- **Convex deployment:** not deployed
+- **Components:** presence, rate-limiter
+- **Partner stack:** convex, assemblyai
+- **Convex features:** schema, queries, mutations, actions, components, crons, typed environment variables
+- **Auth:** none
+- **AI models:** assemblyai-stt-3-7-realtime
+- **Started:** 2026-12-19T07:39:19Z
+- **Last updated:** 2026-12-19T07:49:59Z
+
+## Partner evidence
+
+- **Convex:** reading rooms joined by link, presence for both people, the reader's live place in the story, cheers and
+  help words, rate limits, and an hourly clean-up of old rooms (`convex/schema.ts`, `convex/rooms.ts`,
+  `convex/presence.ts`, `convex/limits.ts`, `convex/crons.ts`, `convex/convex.config.ts`)
+- **AssemblyAI:** live speech to text for the reader's voice. A Convex action mints a short-lived streaming token;
+  the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears (`convex/voice.ts`,
+  `src/lib/useListening.ts`, `public/pcm16-worklet.js`)
+
+## Log
+
+### 2026-12-19 - 896fb5e
+Started the app on Convex with React and Vite (`package.json`, `convex/schema.ts`, `src/main.tsx`).
+
+### 2026-12-19 - e912839
+Reading together. Pick one of three public-domain stories, say who is reading, and send the link to a grandparent.
+After a grown-up agrees, the reader's voice streams to AssemblyAI and each word lights up as it is said; the page
+turns by itself. The grandparent sees the same page light up live, and can cheer or tap a word to show it big on the
+reader's screen. Words are matched forgivingly, so skipped, repeated and run-together words still follow along.
+Checked on the dev deployment with two browsers and recorded speech: all 36 words of page 1 lit up on the
+grandparent's phone-size screen, the page turned, and a help word and a cheer reached the reader within a second
+(`convex/rooms.ts`, `convex/voice.ts`, `convex/presence.ts`, `src/Reader.tsx`, `src/Listener.tsx`,
+`src/lib/follow.ts`, `src/lib/useListening.ts`).
+
+### 2026-12-19 - 11f982c
+Bring in a story from a web page. A grown-up pastes a link, Firecrawl reads the page, and its paragraphs become
+short pages to read aloud. Links to Project Gutenberg (which asks not to be read by apps), private addresses and
+non-web links are refused with a plain message, and imports are rate limited per visitor and across the app. Waiting
+on the Firecrawl key before it runs end to end (`convex/importStory.ts`, `convex/stories_store.ts`, `src/Home.tsx`).
+
