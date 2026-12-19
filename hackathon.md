@@ -109,3 +109,18 @@ lit form, so a lit word grows without pushing the others or jumping to another l
 
 ### 2026-12-19 - 9ea9275
 The progress card's numbers fit their boxes on a phone (`src/ProgressCard.tsx`).
+
+### 2026-12-19 - 2eeb68a
+The heart in the wordmark sits at the centre of its "o", in the app and the banner (`src/index.css`,
+`assets/src/banner.html`).
+
+### 2026-12-19 - b3f9f9e, fb0924f
+Every built-in story has its own drawing, in the same blue ink as the rest of the book: on its shelf card, beside the
+first page, and on the card at the end. On a laptop the drawing sits beside the words, so the story still starts at
+the top of the screen; on a phone it sits above them. The name never wraps, even at the largest text size
+(`src/lib/pictures.tsx`, `src/Shelf.tsx`, `src/Reader.tsx`, `src/Listener.tsx`, `src/ProgressCard.tsx`,
+`src/assets/stories/`).
+
+### 2026-12-19 - 3041db5
+Stories brought in from a link share one drawing too: an open storybook with a path winding up out of its pages. A
+new story no longer arrives as a blank card on the shelf (`src/lib/pictures.tsx`).

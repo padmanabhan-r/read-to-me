@@ -86,7 +86,7 @@ The [build log](hackathon.md) names the files that prove each partner.
 </table>
 
 3. **Pick a story, or bring one in.** Three public-domain stories are built in, each with its own drawing. A grown-up can paste a link to a
-   story on the web, and Firecrawl brings it in as short pages to read aloud.
+   story on the web, and Firecrawl brings it in as short pages to read aloud, with a storybook drawing on its shelf card.
 
 <table>
   <tr>
@@ -95,7 +95,7 @@ The [build log](hackathon.md) names the files that prove each partner.
   </tr>
   <tr>
     <td valign="top"><img src="assets/screens/import-link.jpg" width="100%" alt="The bookshelf on a laptop, with a Wikisource link to The Story of the Three Little Pigs pasted into the box." /></td>
-    <td valign="top"><img src="assets/screens/import-done.jpg" width="100%" alt="The bookshelf now has a new card first: The Story of the Three Little Pigs, added by Sam, 23 pages." /></td>
+    <td valign="top"><img src="assets/screens/import-done.jpg" width="100%" alt="The bookshelf now has a new card first, with the drawing every imported story shares: The Story of the Three Little Pigs, added by Sam, 23 pages." /></td>
   </tr>
 </table>
 
