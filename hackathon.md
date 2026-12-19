@@ -13,7 +13,7 @@
 - **Auth:** WorkOS AuthKit, through Convex's WorkOS integration (grown-ups only; grandparents join by link)
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-19T13:20:00Z
+- **Last updated:** 2026-12-19T14:05:00Z
 
 ## Partner evidence
 
@@ -101,3 +101,11 @@ other screen now prints in the same two inks, blue and pink, on paper, with a st
 Rooms made before sign-in keep working on the live site, without an owner. The new version is live, and a full
 reading with two browsers passed on it: the story read to the end, a help word reached the reader, and the progress
 card and history appeared on both screens (`convex/schema.ts`, `convex/rooms.ts`).
+
+### 2026-12-19 - 180684e
+The story line on the home page holds still while each word lights up. Every word keeps room for its plain and its
+lit form, so a lit word grows without pushing the others or jumping to another line. Measured: no word moved at
+360, 390 and 1440 pixels wide (`src/Home.tsx`, `src/index.css`).
+
+### 2026-12-19 - 9ea9275
+The progress card's numbers fit their boxes on a phone (`src/ProgressCard.tsx`).
