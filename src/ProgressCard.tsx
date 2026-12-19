@@ -32,8 +32,8 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-8 sm:py-12">
-      <div className="rounded-xl bg-glow p-6 sm:p-10">
-        <StoryPicture storyId={reading.storyId} className="mb-5 max-w-md" />
+      <div className="flow-root rounded-xl bg-glow p-6 sm:p-10">
+        <StoryPicture storyId={reading.storyId} className="mb-5 max-w-md sm:float-right sm:mb-2 sm:ml-6 sm:w-60" />
         <p className="text-lg font-bold">The end!</p>
         <h1 className="mt-1 text-3xl leading-tight font-extrabold sm:text-4xl">
           {room.readerName} read {reading.title}

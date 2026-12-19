@@ -166,8 +166,8 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
         </button>
       </div>
 
-      <div className="relative mt-6 rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
-        {page === 0 && <StoryPicture storyId={story.id} className="mb-6" />}
+      <div className="relative mt-6 flow-root rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
+        {page === 0 && <StoryPicture storyId={story.id} className="mb-6 sm:float-right sm:mb-4 sm:ml-8 sm:w-72" />}
         <StoryPage text={story.pages[page]} read={word} showNext={on} />
         <Nudges code={code} memberKey={memberKey} />
       </div>

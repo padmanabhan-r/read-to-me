@@ -45,8 +45,8 @@ export function Listener({
         {readerHere ? "" : `. ${room.readerName} isn't here right now.`}
       </p>
 
-      <div className="mt-6 rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
-        {room.page === 0 && <StoryPicture storyId={story.id} className="mb-6" />}
+      <div className="mt-6 flow-root rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
+        {room.page === 0 && <StoryPicture storyId={story.id} className="mb-6 sm:float-right sm:mb-4 sm:ml-8 sm:w-72" />}
         <StoryPage
           text={story.pages[room.page]}
           read={room.word}
