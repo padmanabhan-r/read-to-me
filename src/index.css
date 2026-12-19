@@ -190,3 +190,6 @@ a { text-underline-offset: 0.18em; }
 .account-email { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .account-out { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 2px solid var(--color-ink); border-radius: 10px; background: var(--color-paper); color: var(--color-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .account-out:hover { background: var(--color-glow); }
+
+/* Story words can't be selected: on a phone a tap would otherwise open the browser's search sheet. */
+.story-text { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }

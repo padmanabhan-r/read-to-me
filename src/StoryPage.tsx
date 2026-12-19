@@ -15,8 +15,10 @@ export function StoryPage({
   onWord?: (word: string, index: number) => void;
 }) {
   let index = 0;
+  // The story is for reading aloud, not selecting: a tap on a word must never start a text selection, which on a
+  // phone opens the browser's own search sheet over the page.
   return (
-    <div className="font-story text-[1.75rem] leading-[1.9] sm:text-4xl sm:leading-[1.8]">
+    <div className="story-text font-story text-[1.75rem] leading-[1.9] sm:text-4xl sm:leading-[1.8]">
       {text.split("\n").map((paragraph, p) => (
         <p key={p} className="mb-5 last:mb-0">
           {paragraph
