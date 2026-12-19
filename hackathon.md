@@ -133,3 +133,12 @@ Grandma lands in Sam's room (`public/manifest.webmanifest`, `public/icons/`, `in
 ### 2026-12-19 - af3cda1
 A signed-in grown-up sees who they are in the top corner: their photo or initial, and their first name. Tapping it
 shows the email they signed in with and Sign out (`src/Account.tsx`, `src/lib/grownUp.tsx`).
+
+### 2026-12-19 - fa9a974
+A tap on a story word never opens the phone browser's own search sheet: story words can't be selected
+(`src/StoryPage.tsx`, `src/index.css`).
+
+### 2026-12-19 - e19e9e4
+Each person knows their part. The home page asks for the child's name and says they read aloud on that screen, then
+the grown-up sends Grandma a link. In the room, until someone joins, a line says the child reads aloud there and
+that Grandma, from the invite link, follows every word and can tap one to help (`src/Home.tsx`, `src/Room.tsx`).
