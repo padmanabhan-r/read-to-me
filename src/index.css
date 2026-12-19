@@ -78,9 +78,15 @@ a { text-underline-offset: 0.18em; }
 .book .at-subline { left: 0; right: 0; top: 17.65%; text-align: center; font-weight: 500; font-size: calc(40 * var(--u)); line-height: 1.12; }
 .book .at-story-left { left: 8.15%; top: 26.1%; width: 36.13%; }
 .book .at-story-right { left: 55.03%; top: 26.1%; width: 35.35%; }
-.story-line { display: flex; align-items: baseline; justify-content: center; gap: 0 0.28em; white-space: nowrap; font-weight: 500; font-size: calc(36 * var(--u)); line-height: 1.3; }
-.story-line span { transition: color 0.18s ease-out, font-size 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-.story-line .now { color: var(--color-pink); font-weight: 700; font-size: 1.55em; line-height: 1; }
+.story-line { display: flex; align-items: baseline; justify-content: center; gap: 0 0.16em; white-space: nowrap; font-weight: 500; font-size: calc(36 * var(--u)); line-height: 1.3; }
+/* A word is stacked copies: the one you see, and hidden plain and bold ones that hold the word's width. */
+.story-line .w, .screen .w { display: inline-grid; justify-items: center; }
+.w > * { grid-area: 1 / 1; }
+.w .w-room { font-weight: 700; visibility: hidden; }
+.w .w-room-plain { font-weight: inherit; }
+.story-line .w-text { transition: color 0.18s ease-out, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 50% 80%; }
+.story-line .w { padding: 0 0.12em; }
+.story-line .now .w-text { color: var(--color-pink); font-weight: 700; transform: scale(1.16); }
 .book .at-sam { left: 0; top: 30.59%; width: 49.61%; height: 50%; object-fit: cover; }
 /* The drawings are printed on the same paper: their edges fade into the page instead of stopping at a box. */
 .book .at-sam, .book .at-grandma {
@@ -93,8 +99,8 @@ a { text-underline-offset: 0.18em; }
 .book .at-gutter { left: 48.29%; top: 0; width: 3.76%; height: 83.31%; object-fit: fill; mix-blend-mode: multiply; pointer-events: none; mask-image: linear-gradient(to right, transparent 30%, #000 47%, #000 53%, transparent 70%); opacity: 0.7; }
 /* The live line on the two screens inside the drawings. */
 .screen { font-family: var(--font-story); color: var(--color-ink); line-height: 1.25; transform-origin: 0 0; }
-.screen span { transition: color 0.18s ease-out; }
-.screen .now { color: var(--color-pink); font-weight: 700; }
+.screen .w-text { transition: color 0.18s ease-out; }
+.screen .now .w-text { color: var(--color-pink); font-weight: 700; }
 .book .at-tablet { left: 34%; top: 54.4%; width: 9%; font-size: calc(23 * var(--u)); transform: rotate(6deg); }
 .book .at-phone { left: 61.7%; top: 48.6%; width: 3.9%; font-size: calc(13 * var(--u)); transform: rotate(10deg); }
 .book .at-form { left: 55.32%; top: 67.06%; width: 37.11%; }
@@ -168,5 +174,5 @@ a { text-underline-offset: 0.18em; }
 
 @media (prefers-reduced-motion: reduce) {
   .word-read, .nudge-pop { animation: none; }
-  .story-line span, .screen span { transition: none; }
+  .story-line .w-text, .screen .w-text { transition: none; }
 }

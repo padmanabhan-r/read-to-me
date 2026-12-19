@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState, Fragment } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { errorText, newMemberKey, rememberedRooms, saveMemberKey } from "./lib/memberKey";
@@ -43,10 +43,14 @@ function StoryLine({ now, className }: { now: number; className: string }) {
   return (
     <p className={className} aria-hidden="true">
       {STORY.map((w, i) => (
-        <span key={i} className={i === now ? "now" : i < now || now === -1 ? "read" : undefined}>
-          {w}
-          {className.includes("screen") ? " " : ""}
-        </span>
+        // Each word keeps room for both its plain and its bold, lit form, so lighting a word never moves the others.
+        <Fragment key={i}>
+          <span className={`w${i === now ? " now" : i < now || now === -1 ? " read" : ""}`}>
+            <span className="w-text">{w}</span>
+            <span className="w-room">{w}</span>
+            <span className="w-room w-room-plain">{w}</span>
+          </span>{" "}
+        </Fragment>
       ))}
     </p>
   );
