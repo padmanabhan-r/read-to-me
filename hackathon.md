@@ -8,12 +8,12 @@
 - **Frontend:** not deployed
 - **Convex deployment:** not deployed
 - **Components:** presence, rate-limiter
-- **Partner stack:** convex, assemblyai
+- **Partner stack:** convex, assemblyai, firecrawl
 - **Convex features:** schema, queries, mutations, actions, components, crons, typed environment variables
 - **Auth:** none
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-19T07:49:59Z
+- **Last updated:** 2026-12-19T11:17:26Z
 
 ## Partner evidence
 
@@ -23,6 +23,9 @@
 - **AssemblyAI:** live speech to text for the reader's voice. A Convex action mints a short-lived streaming token;
   the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears (`convex/voice.ts`,
   `src/lib/useListening.ts`, `public/pcm16-worklet.js`)
+- **Firecrawl:** brings in a story from a web page a grown-up chooses. A Convex action scrapes the page to
+  markdown, and the story's own lines become short pages to read aloud (`convex/importStory.ts`,
+  `convex/storyText.ts`)
 
 ## Log
 
@@ -44,4 +47,12 @@ Bring in a story from a web page. A grown-up pastes a link, Firecrawl reads the 
 short pages to read aloud. Links to Project Gutenberg (which asks not to be read by apps), private addresses and
 non-web links are refused with a plain message, and imports are rate limited per visitor and across the app. Waiting
 on the Firecrawl key before it runs end to end (`convex/importStory.ts`, `convex/stories_store.ts`, `src/Home.tsx`).
+
+### 2026-12-19 - b38939f
+Stories brought in from a web page now hold only the story. Site headers, links to other works, catalogue lines,
+footnote marks and hidden characters are left out, verse lines that run on are kept, and the title is the story's
+own name. Checked in the browser with The Story of the Three Little Pigs from Wikisource: it arrived as a new card,
+already chosen, with 23 pages from "Once upon a time when pigs spoke rhyme" to the wolf in the pot, and a Project
+Gutenberg link was turned away with a plain message. 19 tests pass (`convex/storyText.ts`,
+`convex/storyText.test.ts`, `convex/importStory.ts`).
 
