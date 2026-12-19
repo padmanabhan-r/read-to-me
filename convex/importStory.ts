@@ -32,12 +32,12 @@ function checkUrl(raw: string): URL {
 }
 
 export const fromLink = action({
-  args: { url: v.string(), visitorKey: v.string() },
+  args: { url: v.string(), code: v.string(), memberKey: v.string() },
   handler: async (ctx, args): Promise<{ storyId: Id<"stories">; title: string; pages: number }> => {
     const url = checkUrl(args.url);
     const apiKey = env.FIRECRAWL_API_KEY;
     if (!apiKey) throw new ConvexError("Bringing in stories from links isn't switched on yet");
-    await ctx.runMutation(internal.stories_store.allowImport, { visitorKey: args.visitorKey });
+    await ctx.runMutation(internal.stories_store.allowImport, { code: args.code, memberKey: args.memberKey });
 
     const firecrawl = new Firecrawl({ apiKey });
     let markdown = "";
@@ -61,6 +61,8 @@ export const fromLink = action({
 
     const cleanTitle = storyTitle(title, url.hostname);
     return await ctx.runMutation(internal.stories_store.save, {
+      code: args.code,
+      memberKey: args.memberKey,
       title: cleanTitle,
       source: url.toString(),
       paragraphs,

@@ -1,10 +1,12 @@
 import { ConvexError, v } from "convex/values";
-import { internalMutation, mutation, query, QueryCtx } from "./_generated/server";
+import { internalMutation, mutation, MutationCtx, query, QueryCtx } from "./_generated/server";
 import { Doc } from "./_generated/dataModel";
 import { builtInStories } from "./stories";
 import { limits } from "./limits";
+import { pageWords } from "../src/lib/follow";
 
 const CODE_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
+const MAX_MEMBERS = 7; // the reader and up to six listeners
 
 function newCode() {
   const bytes = new Uint8Array(10);
@@ -24,7 +26,7 @@ export async function roomByCode(ctx: QueryCtx, code: string) {
     .query("rooms")
     .withIndex("by_code", (q) => q.eq("code", code))
     .unique();
-  if (!room) throw new ConvexError("This reading link doesn't work any more");
+  if (!room) throw new ConvexError("This reading room's link doesn't work any more");
   return room;
 }
 
@@ -33,8 +35,15 @@ export async function memberOf(ctx: QueryCtx, room: Doc<"rooms">, key: string) {
     .query("members")
     .withIndex("by_room_and_key", (q) => q.eq("roomId", room._id).eq("key", key))
     .unique();
-  if (!member) throw new ConvexError("Join the story first");
+  if (!member) throw new ConvexError("Join the reading room first");
   return member;
+}
+
+async function readerOf(ctx: QueryCtx, code: string, memberKey: string) {
+  const room = await roomByCode(ctx, code);
+  const me = await memberOf(ctx, room, memberKey);
+  if (me.role !== "reader") throw new ConvexError("Only the reader can do that");
+  return { room, me };
 }
 
 export async function findStory(ctx: QueryCtx, storyId: string) {
@@ -46,28 +55,19 @@ export async function findStory(ctx: QueryCtx, storyId: string) {
   return { id: stored._id as string, title: stored.title, author: "", source: stored.source, pages: stored.pages };
 }
 
-export const stories = query({
-  args: {},
-  handler: async () =>
-    builtInStories.map((s) => ({ id: s.id, title: s.title, author: s.author, pages: s.pages.length })),
-});
+async function touch(ctx: MutationCtx, room: Doc<"rooms">) {
+  // Activity keeps a room from being cleared; one write a minute is plenty.
+  if (Date.now() - room.lastActive > 60_000) await ctx.db.patch("rooms", room._id, { lastActive: Date.now() });
+}
 
 export const create = mutation({
-  args: { storyId: v.string(), readerName: v.string(), memberKey: v.string() },
+  args: { readerName: v.string(), memberKey: v.string() },
   handler: async (ctx, args) => {
-    const story = await findStory(ctx, args.storyId);
-    if (!story) throw new ConvexError("That story isn't here any more");
     const allowed = await limits.limit(ctx, "roomsGlobal");
-    if (!allowed.ok) throw new ConvexError("Lots of stories are open right now. Try again in a few minutes.");
+    if (!allowed.ok) throw new ConvexError("Lots of reading rooms are opening right now. Try again in a few minutes.");
     const readerName = clean(args.readerName, 40, "The reader's name");
     const code = newCode();
-    const roomId = await ctx.db.insert("rooms", {
-      code,
-      storyId: story.id,
-      readerName,
-      page: 0,
-      word: 0,
-    });
+    const roomId = await ctx.db.insert("rooms", { code, readerName, page: 0, word: 0, lastActive: Date.now() });
     await ctx.db.insert("members", { roomId, key: args.memberKey, name: readerName, role: "reader" });
     return code;
   },
@@ -89,11 +89,26 @@ export const join = mutation({
     const others = await ctx.db
       .query("members")
       .withIndex("by_room_and_key", (q) => q.eq("roomId", room._id))
-      .take(10);
-    if (others.length >= 6) throw new ConvexError("This story already has a full audience");
+      .take(MAX_MEMBERS + 1);
+    if (others.length >= MAX_MEMBERS) throw new ConvexError("This reading room already has a full audience");
     await ctx.db.insert("members", { roomId: room._id, key: args.memberKey, name, role: "listener" });
   },
 });
+
+function readingSummary(r: Doc<"readings">) {
+  return {
+    id: r._id,
+    storyId: r.storyId,
+    title: r.title,
+    wordsTotal: r.wordsTotal,
+    wordsRead: r.wordsRead,
+    readingMs: r.readingMs,
+    helpWords: r.helpWords,
+    tricky: r.tricky,
+    finished: r.finished,
+    at: r.endedAt ?? r._creationTime,
+  };
+}
 
 export const get = query({
   args: { code: v.string(), memberKey: v.string() },
@@ -103,22 +118,72 @@ export const get = query({
       .withIndex("by_code", (q) => q.eq("code", code))
       .unique();
     if (!room) return null;
-    const story = await findStory(ctx, room.storyId);
-    if (!story) return null;
     const members = await ctx.db
       .query("members")
       .withIndex("by_room_and_key", (q) => q.eq("roomId", room._id))
-      .take(10);
+      .take(MAX_MEMBERS + 1);
     const me = members.find((m) => m.key === memberKey) ?? null;
+    if (!me) return { readerName: room.readerName, me: null, members: [], story: null, page: 0, word: 0, reading: null };
+    const story = room.storyId ? await findStory(ctx, room.storyId) : null;
+    const reading = room.readingId ? await ctx.db.get("readings", room.readingId) : null;
     return {
       readerName: room.readerName,
-      story: { title: story.title, author: story.author, source: story.source, pages: story.pages },
+      story: story && { id: story.id, title: story.title, author: story.author, source: story.source, pages: story.pages },
       page: room.page,
       word: room.word,
-      me: me && { id: me._id, name: me.name, role: me.role },
-      // Only the joined see who else is here; keys never leave the server.
-      members: me ? members.map((m) => ({ id: m._id, name: m.name, role: m.role })) : [],
+      reading: reading && readingSummary(reading),
+      me: { id: me._id, name: me.name, role: me.role },
+      // Keys never leave the server.
+      members: members.map((m) => ({ id: m._id, name: m.name, role: m.role, voice: m.voice ?? false })),
     };
+  },
+});
+
+// The built-in stories and whatever the family has brought in.
+export const shelf = query({
+  args: { code: v.string(), memberKey: v.string() },
+  handler: async (ctx, { code, memberKey }) => {
+    const room = await roomByCode(ctx, code);
+    await memberOf(ctx, room, memberKey);
+    const added = await ctx.db
+      .query("shelf")
+      .withIndex("by_room", (q) => q.eq("roomId", room._id))
+      .order("desc")
+      .take(50);
+    return [
+      ...added.map((s) => ({ id: s.storyId, title: s.title, author: `Added by ${s.addedBy}`, pages: s.pages, added: true })),
+      ...builtInStories.map((s) => ({ id: s.id, title: s.title, author: s.author, pages: s.pages.length, added: false })),
+    ];
+  },
+});
+
+export const startReading = mutation({
+  args: { code: v.string(), memberKey: v.string(), storyId: v.string() },
+  handler: async (ctx, args) => {
+    const { room } = await readerOf(ctx, args.code, args.memberKey);
+    const story = await findStory(ctx, args.storyId);
+    if (!story) throw new ConvexError("That story isn't here any more");
+    const readingId = await ctx.db.insert("readings", {
+      roomId: room._id,
+      storyId: story.id,
+      title: story.title,
+      readerName: room.readerName,
+      wordsTotal: story.pages.reduce((n, p) => n + pageWords(p).length, 0),
+      wordsRead: 0,
+      readingMs: 0,
+      helpWords: [],
+      tricky: [],
+      finished: false,
+    });
+    await ctx.db.patch("rooms", room._id, { storyId: story.id, readingId, page: 0, word: 0, lastActive: Date.now() });
+  },
+});
+
+export const closeBook = mutation({
+  args: { code: v.string(), memberKey: v.string() },
+  handler: async (ctx, args) => {
+    const { room } = await readerOf(ctx, args.code, args.memberKey);
+    await ctx.db.patch("rooms", room._id, { storyId: undefined, readingId: undefined, page: 0, word: 0 });
   },
 });
 
@@ -126,14 +191,55 @@ export const get = query({
 export const setPlace = mutation({
   args: { code: v.string(), memberKey: v.string(), page: v.number(), word: v.number() },
   handler: async (ctx, args) => {
-    const room = await roomByCode(ctx, args.code);
-    const me = await memberOf(ctx, room, args.memberKey);
-    if (me.role !== "reader") throw new ConvexError("Only the reader turns the pages");
+    const { room } = await readerOf(ctx, args.code, args.memberKey);
+    if (!room.storyId) return;
     const story = await findStory(ctx, room.storyId);
     if (!story) return;
     const page = Math.max(0, Math.min(story.pages.length - 1, Math.floor(args.page)));
     const word = Math.max(0, Math.min(1000, Math.floor(args.word)));
     if (page !== room.page || word !== room.word) await ctx.db.patch("rooms", room._id, { page, word });
+    await touch(ctx, room);
+  },
+});
+
+// How the reading is going, sent by the reader's screen at each page turn and
+// at the end.
+export const progress = mutation({
+  args: {
+    code: v.string(),
+    memberKey: v.string(),
+    wordsRead: v.number(),
+    readingMs: v.number(),
+    tricky: v.array(v.string()),
+    finished: v.boolean(),
+  },
+  handler: async (ctx, args) => {
+    const { room } = await readerOf(ctx, args.code, args.memberKey);
+    if (!room.readingId) return;
+    const reading = await ctx.db.get("readings", room.readingId);
+    if (!reading || reading.finished) return;
+    await ctx.db.patch("readings", reading._id, {
+      wordsRead: Math.max(0, Math.min(reading.wordsTotal, Math.floor(args.wordsRead))),
+      readingMs: Math.max(0, Math.min(3 * 60 * 60 * 1000, Math.floor(args.readingMs))),
+      tricky: args.tricky.slice(0, 8).map((w) => w.slice(0, 30)),
+      finished: args.finished,
+      ...(args.finished ? { endedAt: Date.now() } : {}),
+    });
+  },
+});
+
+// The family's recent readings, newest first, for the shelf and the card.
+export const history = query({
+  args: { code: v.string(), memberKey: v.string() },
+  handler: async (ctx, { code, memberKey }) => {
+    const room = await roomByCode(ctx, code);
+    await memberOf(ctx, room, memberKey);
+    const rows = await ctx.db
+      .query("readings")
+      .withIndex("by_room", (q) => q.eq("roomId", room._id))
+      .order("desc")
+      .take(30);
+    return rows.filter((r) => r.wordsRead > 0).map(readingSummary);
   },
 });
 
@@ -154,6 +260,12 @@ export const nudge = mutation({
     const allowed = await limits.limit(ctx, "nudgePerRoom", { key: room._id });
     if (!allowed.ok) throw new ConvexError("Slow down a little: one at a time");
     await ctx.db.insert("nudges", { roomId: room._id, from: me.name, kind: args.kind, text });
+    if (args.kind === "word" && room.readingId) {
+      const reading = await ctx.db.get("readings", room.readingId);
+      if (reading && !reading.finished && !reading.helpWords.includes(text) && reading.helpWords.length < 20) {
+        await ctx.db.patch("readings", reading._id, { helpWords: [...reading.helpWords, text] });
+      }
+    }
   },
 });
 
@@ -173,27 +285,29 @@ export const recentNudges = query({
   },
 });
 
-// Reading sessions are for the evening they happen in. Old rooms, their
-// members and their cheers are cleared out after two days.
+// A reading room lasts as long as the family uses it. Rooms nobody has opened
+// for 60 days are cleared out, with everything in them.
 export const clearOld = internalMutation({
   args: {},
   handler: async (ctx) => {
-    const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
+    const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
     const old = await ctx.db
       .query("rooms")
-      .withIndex("by_creation_time", (q) => q.lt("_creationTime", cutoff))
-      .take(50);
+      .withIndex("by_lastActive", (q) => q.lt("lastActive", cutoff))
+      .take(20);
     for (const room of old) {
       const members = await ctx.db
         .query("members")
         .withIndex("by_room_and_key", (q) => q.eq("roomId", room._id))
-        .take(100);
+        .take(MAX_MEMBERS + 5);
       for (const m of members) await ctx.db.delete("members", m._id);
-      const nudges = await ctx.db
-        .query("nudges")
-        .withIndex("by_room", (q) => q.eq("roomId", room._id))
-        .take(500);
-      for (const n of nudges) await ctx.db.delete("nudges", n._id);
+      for (const table of ["nudges", "shelf", "readings"] as const) {
+        const rows = await ctx.db
+          .query(table)
+          .withIndex("by_room", (q) => q.eq("roomId", room._id))
+          .take(500);
+        for (const r of rows) await ctx.db.delete(table, r._id);
+      }
       await ctx.db.delete("rooms", room._id);
     }
   },

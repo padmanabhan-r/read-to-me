@@ -1,23 +1,27 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAction, useMutation, useQuery } from "convex/react";
-import usePresence from "@convex-dev/presence/react";
 import { api } from "../convex/_generated/api";
 import { follow, keyTerms, pageWords } from "./lib/follow";
+import { bareWord } from "./lib/progress";
 import { useListening } from "./lib/useListening";
 import { StoryPage } from "./StoryPage";
-import type { RoomData } from "./Room";
+import { GrownUpConsent } from "./Consent";
+import { useConsent } from "./lib/consent";
+import type { JoinedRoom } from "./Room";
 
-const CONSENT_KEY = "read-to-me:grown-up-ok";
+// A pause this long before a word, mid-sentence, marks it as one to practise.
+const TRICKY_PAUSE_MS = 3500;
 
-export function Reader({ code, memberKey, room }: { code: string; memberKey: string; room: RoomData }) {
-  const { story } = room;
+export function Reader({ code, memberKey, room }: { code: string; memberKey: string; room: JoinedRoom }) {
+  const story = room.story!;
   const setPlace = useMutation(api.rooms.setPlace);
+  const sendProgress = useMutation(api.rooms.progress);
+  const closeBook = useMutation(api.rooms.closeBook);
   const getToken = useAction(api.voice.token);
-  const people = usePresence(api.presence, code, memberKey);
 
   const [page, setPage] = useState(room.page);
-  const [word, setWord] = useState(room.page === page ? room.word : 0);
-  const [consented, setConsented] = useState(() => localStorage.getItem(CONSENT_KEY) === "yes");
+  const [word, setWord] = useState(room.word);
+  const [consented, consent] = useConsent();
 
   const words = useMemo(() => pageWords(story.pages[page]), [story.pages, page]);
   const terms = useMemo(() => keyTerms(story.pages), [story.pages]);
@@ -32,6 +36,25 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
   // many of its words belonged to the previous page.
   const turn = useRef({ order: -1, base: 0, skip: 0, heard: 0 });
 
+  // How the reading is going, for the progress card: the furthest word reached
+  // on each page, time spent listening, and words the reader paused on.
+  const stats = useRef({
+    reached: new Map<number, number>(),
+    msBefore: 0,
+    since: null as number | null,
+    lastWordAt: 0,
+    tricky: [] as string[],
+  });
+  const report = useCallback(
+    (finished: boolean) => {
+      const s = stats.current;
+      const wordsRead = [...s.reached.values()].reduce((n, w) => n + w, 0);
+      const readingMs = s.msBefore + (s.since ? Date.now() - s.since : 0);
+      void sendProgress({ code, memberKey, wordsRead, readingMs, tricky: s.tricky, finished }).catch(() => {});
+    },
+    [code, memberKey, sendProgress],
+  );
+
   const goTo = useCallback(
     (next: number) => {
       const p = Math.max(0, Math.min(story.pages.length - 1, next));
@@ -39,8 +62,10 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
       setWord(0);
       place.current = { ...place.current, page: p, word: 0 };
       turn.current = { ...turn.current, base: 0, skip: turn.current.heard };
+      stats.current.lastWordAt = Date.now();
+      report(false);
     },
-    [story.pages.length],
+    [story.pages.length, report],
   );
 
   const listening = useListening({
@@ -56,6 +81,18 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
       t.heard = heard.length;
       const at = follow(place.current.words, t.base, heard.slice(t.skip));
       if (at > place.current.word) {
+        const s = stats.current;
+        const now = Date.now();
+        const { words: ws, word: from, page: p } = place.current;
+        const before = ws[from - 1]?.text ?? "";
+        const stuckOn = bareWord(ws[from]?.text ?? "");
+        // A long pause mid-sentence before a longer word: one to practise. The
+        // first word of a page is skipped: the page turn makes its own pause.
+        if (s.since && from > 0 && now - s.lastWordAt > TRICKY_PAUSE_MS && !/[.!?:;"”]$/.test(before) && stuckOn.length >= 4) {
+          if (!s.tricky.includes(stuckOn) && s.tricky.length < 8) s.tricky.push(stuckOn);
+        }
+        s.lastWordAt = now;
+        s.reached.set(p, Math.max(s.reached.get(p) ?? 0, at));
         place.current.word = at;
         setWord(at);
       }
@@ -64,6 +101,21 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
 
   const stopListening = listening.stop;
 
+  // Count only the time the microphone is actually listening.
+  useEffect(() => {
+    const s = stats.current;
+    if (listening.state === "listening") {
+      s.since = Date.now();
+      s.lastWordAt = s.since;
+      return;
+    }
+    if (s.since) {
+      s.msBefore += Date.now() - s.since;
+      s.since = null;
+      report(false);
+    }
+  }, [listening.state, report]);
+
   // Turn the page by itself a moment after the last word is read.
   const pageDone = word >= words.length && words.length > 0;
   const finished = pageDone && page === story.pages.length - 1;
@@ -71,11 +123,13 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
     if (!pageDone) return;
     if (finished) {
       stopListening();
-      return;
+      // Give the last word a moment to light up everywhere, then show the card.
+      const timer = setTimeout(() => report(true), 1200);
+      return () => clearTimeout(timer);
     }
     const timer = setTimeout(() => goTo(page + 1), 1400);
     return () => clearTimeout(timer);
-  }, [pageDone, finished, page, goTo, stopListening]);
+  }, [pageDone, finished, page, goTo, stopListening, report]);
 
   // Share the place with everyone listening in, a few times a second at most.
   const sent = useRef({ page: room.page, word: room.word });
@@ -88,9 +142,6 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
     return () => clearTimeout(timer);
   }, [page, word, code, memberKey, setPlace]);
 
-  const others = room.members.filter((m) => m.id !== room.me?.id);
-  const onlineIds = new Set((people ?? []).filter((p) => p.online).map((p) => p.userId));
-  const listenersHere = others.filter((m) => onlineIds.has(m.id));
   const on = listening.state === "listening";
 
   return (
@@ -102,7 +153,16 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
             Page {page + 1} of {story.pages.length}
           </p>
         </div>
-        <Invite code={code} names={listenersHere.map((m) => m.name)} readerName={room.readerName} />
+        <button
+          className="h-11 rounded-xl border-2 border-line px-4 font-bold"
+          onClick={() => {
+            listening.stop();
+            report(false);
+            void closeBook({ code, memberKey });
+          }}
+        >
+          Close the book
+        </button>
       </div>
 
       <div className="relative mt-6 rounded-3xl border-2 border-line bg-card p-6 sm:p-10">
@@ -111,36 +171,17 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
       </div>
 
       {finished ? (
-        <div className="mt-6 rounded-3xl bg-glow p-6 text-center">
-          <p className="text-3xl font-extrabold">The end!</p>
-          <p className="mt-1 text-lg">
-            Well read, {room.readerName}.{listenersHere.length > 0 && ` ${listenersHere[0].name} heard every word.`}
-          </p>
-          <button
-            className="mt-4 h-12 rounded-2xl bg-ink px-6 text-lg font-bold text-paper"
-            onClick={() => goTo(0)}
-          >
-            Read it again
-          </button>
-        </div>
+        <p className="mt-6 rounded-3xl bg-glow p-6 text-center text-3xl font-extrabold">The end!</p>
       ) : !consented ? (
-        <div className="mt-6 rounded-3xl border-2 border-ink p-6">
-          <p className="text-xl font-extrabold">For a grown-up, before we listen</p>
-          <p className="mt-2 text-soft">
-            To follow along, Read To Me sends {room.readerName}'s voice to AssemblyAI, a speech-to-text service, while
-            the microphone is on. Read To Me itself keeps no recordings and no words: only the place in the story is
-            shared with the people you invite. The microphone turns off after a minute of quiet.
-          </p>
-          <button
-            className="mt-4 h-14 rounded-2xl bg-ink px-6 text-lg font-bold text-paper"
-            onClick={() => {
-              localStorage.setItem(CONSENT_KEY, "yes");
-              setConsented(true);
+        <div className="mt-6">
+          <GrownUpConsent
+            readerName={room.readerName}
+            action="Start listening"
+            onAgree={() => {
+              consent();
               void listening.start();
             }}
-          >
-            I'm a grown-up. Start listening
-          </button>
+          />
         </div>
       ) : (
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -174,40 +215,6 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
       )}
       {listening.error && <p className="mt-3 text-lg text-red-700">{listening.error}</p>}
     </section>
-  );
-}
-
-function Invite({ code, names, readerName }: { code: string; names: string[]; readerName: string }) {
-  const [copied, setCopied] = useState(false);
-  const link = `${window.location.origin}/r/${code}`;
-
-  async function share() {
-    const text = `${readerName} would like to read to you`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "Read To Me", text, url: link });
-        return;
-      } catch {
-        // Closed the share sheet: fall back to copying.
-      }
-    }
-    await navigator.clipboard.writeText(link);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  }
-
-  return (
-    <div className="flex items-center gap-3">
-      {names.length > 0 && (
-        <p className="flex items-center gap-2 font-semibold" role="status">
-          <span className="h-2.5 w-2.5 rounded-full bg-leaf" aria-hidden />
-          {names.join(" and ")} {names.length > 1 ? "are" : "is"} listening
-        </p>
-      )}
-      <button className="h-11 rounded-xl border-2 border-line bg-card px-4 font-bold" onClick={() => void share()}>
-        {copied ? "Link copied" : names.length > 0 ? "Invite" : "Invite someone to listen"}
-      </button>
-    </div>
   );
 }
 

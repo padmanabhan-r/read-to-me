@@ -1,16 +1,14 @@
 import { FormEvent, useState } from "react";
-import { useAction, useMutation, useQuery } from "convex/react";
+import { useMutation } from "convex/react";
 import { api } from "../convex/_generated/api";
-import { errorText, newMemberKey, saveMemberKey } from "./lib/memberKey";
+import { errorText, newMemberKey, rememberedRooms, saveMemberKey } from "./lib/memberKey";
 
 export function Home() {
-  const stories = useQuery(api.rooms.stories);
   const create = useMutation(api.rooms.create);
-  const [storyId, setStoryId] = useState("hare-and-tortoise");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [imported, setImported] = useState<{ id: string; title: string; pages: number } | null>(null);
+  const [rooms] = useState(rememberedRooms);
 
   async function open(e: FormEvent) {
     e.preventDefault();
@@ -18,7 +16,7 @@ export function Home() {
     setError(null);
     const key = newMemberKey();
     try {
-      const code = await create({ storyId, readerName: name, memberKey: key });
+      const code = await create({ readerName: name, memberKey: key });
       saveMemberKey(code, key);
       window.location.assign(`/r/${code}`);
     } catch (err) {
@@ -26,11 +24,6 @@ export function Home() {
       setBusy(false);
     }
   }
-
-  const cards = [
-    ...(stories ?? []),
-    ...(imported ? [{ id: imported.id, title: imported.title, author: "From your link", pages: imported.pages }] : []),
-  ];
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-16">
@@ -40,42 +33,31 @@ export function Home() {
         even from far away.
       </h1>
       <p className="mt-4 max-w-xl text-lg text-soft">
-        Your child reads a story out loud. Each word lights up as they say it, on their screen and on Grandma's,
-        wherever she is.
+        Your child reads a story out loud. Each word lights up as they say it, on their screen and on Grandma's phone,
+        wherever she is. You hear each other, she cheers them on, and you both see how the reading grows.
       </p>
 
-      <form onSubmit={(e) => void open(e)} className="mt-10 grid gap-8">
-        <fieldset>
-          <legend className="text-lg font-bold">Pick a story</legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {cards.map((s) => (
-              <label
-                key={s.id}
-                className="cursor-pointer rounded-2xl border-2 border-line bg-card p-4 transition-colors has-[:checked]:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky"
-              >
-                <input
-                  type="radio"
-                  name="story"
-                  className="sr-only"
-                  checked={storyId === s.id}
-                  onChange={() => setStoryId(s.id)}
-                />
-                <span className="block text-lg leading-snug font-bold">{s.title}</span>
-                <span className="mt-1 block text-sm text-soft">{s.author}</span>
-                <span className="mt-2 block text-sm text-soft">{s.pages} pages</span>
-              </label>
+      {rooms.length > 0 && (
+        <div className="mt-10">
+          <h2 className="text-lg font-bold">Your reading rooms</h2>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {rooms.map((r) => (
+              <li key={r.code}>
+                <a
+                  href={`/r/${r.code}`}
+                  className="flex h-14 items-center rounded-2xl border-2 border-ink px-5 text-lg font-bold"
+                >
+                  {r.role === "reader" ? `${r.readerName}'s room` : `Listen to ${r.readerName}`}
+                </a>
+              </li>
             ))}
-          </div>
-          <FromLink
-            onImported={(story) => {
-              setImported(story);
-              setStoryId(story.id);
-            }}
-          />
-        </fieldset>
+          </ul>
+        </div>
+      )}
 
+      <form onSubmit={(e) => void open(e)} className="mt-10 grid gap-4">
         <label className="grid max-w-sm gap-2 text-lg font-bold">
-          Who's reading today?
+          {rooms.length > 0 ? "Or make a new reading room. Who's reading?" : "Who's reading?"}
           <input
             className="h-12 rounded-xl border-2 border-line bg-card px-4 text-lg font-normal focus:border-ink focus:outline-none"
             value={name}
@@ -85,14 +67,13 @@ export function Home() {
             required
           />
         </label>
-
         <div>
           <button
             type="submit"
-            disabled={busy || !stories}
+            disabled={busy}
             className="h-14 rounded-2xl bg-ink px-8 text-lg font-bold text-paper transition-opacity disabled:opacity-50"
           >
-            {busy ? "Opening the book…" : "Open the book"}
+            {busy ? "Opening…" : "Make a reading room"}
           </button>
           {error && <p className="mt-3 text-red-700">{error}</p>}
         </div>
@@ -100,9 +81,9 @@ export function Home() {
 
       <ol className="mt-16 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
         {[
-          ["Open a story", "Pick one and say who's reading. You get a link to send to Grandma."],
-          ["Read out loud", "A grown-up taps start. Each word lights up as your child says it."],
-          ["Grandma follows along", "She sees the same page live, cheers at the end, and can show a tricky word big."],
+          ["Make a reading room", "Say who's reading and send Grandma the link. It stays yours for every bedtime."],
+          ["Read and talk", "Each word lights up as your child says it. You hear each other the whole time."],
+          ["See it grow", "After every story, a card shows the words read, the pace, and the words to practise."],
         ].map(([title, text], i) => (
           <li key={title}>
             <span className="text-sm font-bold text-soft">{i + 1}</span>
@@ -112,65 +93,5 @@ export function Home() {
         ))}
       </ol>
     </section>
-  );
-}
-
-function visitorKey() {
-  const name = "read-to-me:visitor";
-  const existing = localStorage.getItem(name);
-  if (existing) return existing;
-  const key = crypto.randomUUID();
-  localStorage.setItem(name, key);
-  return key;
-}
-
-// A grown-up can bring in any story from a web page.
-function FromLink({ onImported }: { onImported: (story: { id: string; title: string; pages: number }) => void }) {
-  const fromLink = useAction(api.importStory.fromLink);
-  const [url, setUrl] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function bring() {
-    setBusy(true);
-    setError(null);
-    try {
-      const story = await fromLink({ url, visitorKey: visitorKey() });
-      onImported({ id: story.storyId, title: story.title, pages: story.pages });
-      setUrl("");
-    } catch (err) {
-      setError(errorText(err));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="mt-4">
-      <label htmlFor="story-link" className="text-soft">
-        Or bring in a story from a web page
-      </label>
-      <div className="mt-2 flex max-w-xl flex-wrap gap-2">
-        <input
-          id="story-link"
-          type="url"
-          inputMode="url"
-          className="h-12 min-w-0 flex-1 rounded-xl border-2 border-line bg-card px-4 focus:border-ink focus:outline-none"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://en.wikisource.org/wiki/…"
-          autoComplete="off"
-        />
-        <button
-          type="button"
-          className="h-12 rounded-xl border-2 border-ink px-4 font-bold disabled:opacity-50"
-          disabled={busy || !url.trim()}
-          onClick={() => void bring()}
-        >
-          {busy ? "Reading the page…" : "Bring it in"}
-        </button>
-      </div>
-      {error && <p className="mt-2 text-red-700">{error}</p>}
-    </div>
   );
 }
