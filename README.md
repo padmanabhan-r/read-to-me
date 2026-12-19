@@ -1,11 +1,212 @@
+<div align="center">
+
+<img src="assets/banner.jpg" width="100%" alt="Read To Me: Grandma can hear Sam read tonight. A laptop shows a story page with the words read so far lit in pink, and a phone beside it shows the same page lit up the same way." />
+
 # Read To Me
 
-A child reads a story aloud and each word lights up as they say it, on their screen and on the phone of a
-grandparent far away, who follows along live. The two can hear each other while they read, the family keeps a
-shelf of stories, and every finished story ends with a progress card.
+[![Open the live app](https://img.shields.io/badge/Open_the_live_app-f2207c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://charming-swordfish-258.convex.site)
+[![Set up and run](https://img.shields.io/badge/Set_up_and_run-1534a5?style=for-the-badge&logo=gitbook&logoColor=white)](SETUP.md)
+[![Build log](https://img.shields.io/badge/Build_log-42509a?style=for-the-badge&logo=readdotcv&logoColor=white)](hackathon.md)
 
-Live app: https://charming-swordfish-258.convex.site
+[![Build Break](https://img.shields.io/badge/Build_Break-week_1-f2207c?style=flat-square&labelColor=1534a5)](https://buildbreak.sh/)
+[![Status](https://img.shields.io/badge/status-working_end_to_end-2e7d32?style=flat-square&labelColor=1534a5)](#real-runs)
+[![Live](https://img.shields.io/badge/live-charming--swordfish--258.convex.site-f2207c?style=flat-square&labelColor=1534a5)](https://charming-swordfish-258.convex.site)
+[![License](https://img.shields.io/badge/license-MIT-42509a?style=flat-square&labelColor=1534a5)](LICENSE)
 
-Built for Build Break on Convex (rooms, presence, the live reading place, static hosting), with AssemblyAI for live
-speech to text, Firecrawl to bring a story in from a web page, WorkOS for grown-up sign-in, and Sentry for error
-reports.
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="145">
+      <img src="assets/logos/convex.svg" width="56" height="56" alt="Convex" /><br />
+      <b>Convex</b><br />
+      <sub>The room. Live place in the story, presence, voice set-up, sign-in checks, hosting.</sub>
+    </td>
+    <td align="center" valign="top" width="145">
+      <img src="assets/logos/assemblyai.png" width="56" height="56" alt="AssemblyAI" /><br />
+      <b>AssemblyAI</b><br />
+      <sub>The ears. Live speech to text, so each word lights up as it is said.</sub>
+    </td>
+    <td align="center" valign="top" width="145">
+      <img src="assets/logos/workos.png" width="56" height="56" alt="WorkOS" /><br />
+      <b>WorkOS</b><br />
+      <sub>The front door. Grown-ups sign in once to make and keep rooms.</sub>
+    </td>
+    <td align="center" valign="top" width="145">
+      <img src="assets/logos/firecrawl.png" width="56" height="56" alt="Firecrawl" /><br />
+      <b>Firecrawl</b><br />
+      <sub>The library. Brings a story in from a web page a grown-up picks.</sub>
+    </td>
+    <td align="center" valign="top" width="145">
+      <img src="assets/logos/sentry.svg" width="56" height="56" alt="Sentry" /><br />
+      <b>Sentry</b><br />
+      <sub>The night light. Reports what goes wrong on a family's device.</sub>
+    </td>
+  </tr>
+</table>
+
+![React](https://img.shields.io/badge/React-19-1534a5?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-1534a5?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-1534a5?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-1534a5?style=flat-square&logo=tailwindcss&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-voice-1534a5?style=flat-square&logo=webrtc&logoColor=white)
+
+</div>
+
+It's bedtime, and Sam has a story to read. Grandma lives far away, and it is morning where she is.
+
+Sam reads out loud, and each word lights up the moment he says it. On Grandma's phone the very same word lights up
+too. She can hear him, and he can hear her laugh. When he gets stuck, she taps the word and it pops up big on his
+screen. When the story ends, both of them see a little card: how many words he read, and the ones to practise next
+time.
+
+A grown-up signs in once and makes the reading room. Grandma needs nothing but the link.
+
+Built for **Build Break**, week 1. **For the judges:** the live app is at
+https://charming-swordfish-258.convex.site. Sign in as a grown-up, make a room, and open the invite link on a phone.
+The [build log](hackathon.md) names the files that prove each partner.
+
+## How it works
+
+1. **A grown-up makes a room.** They sign in with WorkOS, type who's reading, and get a reading room with its own
+   link. Their rooms are kept for them, so next time they are one tap away.
+2. **Grandma opens the link.** She says what the child calls her, and she's in. No account, no app to install. Both
+   screens show who else is there.
+
+<img src="assets/screens/home.jpg" width="100%" alt="The home page: an open picture book. On the left page a child reads to a tablet at bedtime; on the right, Grandma follows the same line on her phone in the morning. Below, the form to make a reading room and three steps." />
+
+3. **Pick a story from the shelf.** Three public-domain stories are built in. A grown-up can also paste a link to a
+   story on the web, and Firecrawl brings it in as short pages to read aloud.
+4. **Read aloud.** After a grown-up agrees on a short consent panel, the child's voice streams to AssemblyAI. Each
+   word lights up as it is said, the page turns by itself, and the same page lights up live on Grandma's phone.
+
+<table>
+  <tr>
+    <th width="66%">The child's screen</th>
+    <th width="34%">Grandma's phone</th>
+  </tr>
+  <tr>
+    <td valign="top"><img width="100%" src="assets/screens/reading-child.jpg" alt="The reader's screen on a laptop, page 3 of The Lion and the Mouse, with the words read so far lit in pink and the next word underlined." /></td>
+    <td valign="top"><img src="assets/screens/reading-grandma.jpg" width="300" alt="Grandma's phone showing the same page with the same words lit, cheer buttons below." /></td>
+  </tr>
+</table>
+
+5. **Help and cheers.** Grandma taps a tricky word and it appears big on the child's screen. She can send a cheer.
+   Turn on talking and the two hear each other, voice going straight between their browsers.
+6. **A card at the end.** Both screens show the words read aloud, the minutes, the pace, and the words to practise.
+   The room's shelf keeps a history of every story read.
+
+<table>
+  <tr>
+    <th width="50%">A word from Grandma</th>
+    <th width="50%">The end of the story</th>
+  </tr>
+  <tr>
+    <td valign="top"><img width="100%" src="assets/screens/help-word.jpg" alt="Grandma says this word is Pardon: the word shown big on the reader's screen." /></td>
+    <td valign="top"><img width="100%" src="assets/screens/card-child.jpg" alt="The progress card: Sam read The Lion and the Mouse, 184 words read aloud, 1 minute, 145 words a minute, words to practise Pardon and tickled." /></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th width="66%">The family bookshelf</th>
+    <th width="34%">The home page on a phone</th>
+  </tr>
+  <tr>
+    <td valign="top"><img width="100%" src="assets/screens/shelf.jpg" alt="The bookshelf: What shall we read, Sam? Three story cards and a box to bring a story in from a web page." /></td>
+    <td valign="top"><img src="assets/screens/home-phone.jpg" width="300" alt="The home page on a phone, with the book's pages stacked." /></td>
+  </tr>
+</table>
+
+## Real runs
+
+Measured on 19 December 2026 with two headless Chrome browsers: one played a recording of The Lion and the Mouse read
+aloud into the reader's microphone, the other was a phone-sized grandparent's screen.
+
+| What was checked | Where | Result |
+|---|---|---|
+| Whole story, read aloud | Live site | All 6 pages lit and turned by themselves; card on both screens: 184 words, 1 minute, 146 words a minute |
+| Help word | Live site | Grandma tapped "Pardon," on page 2; it appeared big on the reader's screen |
+| Reading history | Live site | "This week: 1 story, 184 words read aloud" on the shelf afterwards |
+| Talking | Dev deployment | Voice connected both ways; audio arrived at both browsers (6,685 and 9,588 bytes in the first 2 seconds) |
+| Error reports | Live site | A test error from the page reached Sentry (HTTP 200) |
+| Unit tests | Local | 19 pass: word matching and story cleaning (`npm test`) |
+
+## The tech, part by part
+
+| Part | Built with | What it does |
+|---|---|---|
+| Reading rooms | Convex queries and mutations (`convex/rooms.ts`, `convex/schema.ts`) | Rooms, members, the live page and word, cheers, help words, readings and history |
+| Who is here | `@convex-dev/presence` (`convex/presence.ts`) | Shows each person when the other is in the room |
+| Listening | AssemblyAI streaming v3, `assemblyai-stt-3-7-realtime` (`convex/voice.ts`, `src/lib/useListening.ts`, `public/pcm16-worklet.js`) | A Convex action mints a 60-second token; the browser streams 16 kHz audio and gets words back as they are said |
+| Following along | Own code (`src/lib/follow.ts`) | Matches heard words to the page forgivingly, so skipped, repeated and run-together words still follow |
+| Talking | WebRTC with Convex signalling (`src/lib/useVoice.ts`, `convex/signals.ts`) | Voice goes browser to browser; Convex passes the connection details |
+| Bringing in a story | Firecrawl (`convex/importStory.ts`, `convex/storyText.ts`) | Scrapes a page to markdown, keeps only the story, splits it into pages |
+| Grown-up sign-in | WorkOS AuthKit through Convex's WorkOS integration (`convex.json`, `convex/auth.config.ts`, `src/lib/grownUp.tsx`) | Only signed-in grown-ups make and manage rooms; Convex checks the token |
+| Error reports | Sentry React SDK (`src/lib/sentry.ts`) | Errors from the microphone, speech, voice and reading, with room codes removed and no personal details |
+| Fair use | `@convex-dev/rate-limiter` (`convex/limits.ts`) | Limits on listening, imports, new rooms and cheers, per room and across the app |
+| Tidying up | Convex crons (`convex/crons.ts`) | Rooms quiet for 60 days are cleared; old voice set-up messages every 10 minutes |
+| Hosting | `@convex-dev/static-hosting` | The site is served from the Convex deployment itself |
+| Look | React 19, Tailwind CSS 4, Afacad and Andika fonts (`src/index.css`, `src/Home.tsx`) | A picture book printed in two inks; Andika is a font made for early readers |
+
+The app stores no audio and no transcript: only the place in the story, and a short summary of each reading.
+
+## Run it yourself
+
+The full guide, with every account, key and command, is in **[SETUP.md](SETUP.md)**. The short version:
+
+```bash
+git clone https://github.com/padmanabhan-r/read-to-me.git
+cd read-to-me
+npm install
+npx convex dev --once          # sign in to Convex, make a dev deployment, set up WorkOS
+npx convex env set ASSEMBLYAI_API_KEY <your key>
+npm run dev
+```
+
+| Variable | Where it lives | For |
+|---|---|---|
+| `ASSEMBLYAI_API_KEY` | Convex environment | Live speech to text |
+| `FIRECRAWL_API_KEY` | Convex environment (optional) | Bringing a story in from a link |
+| `WORKOS_CLIENT_ID` | Convex environment, set up by `npx convex dev` | Checking grown-ups' sign-in tokens |
+| `VITE_CONVEX_URL` | `.env.local`, written by `npx convex dev` | The browser's connection to Convex |
+| `VITE_WORKOS_CLIENT_ID` | `.env.local` | The sign-in button |
+| `VITE_SENTRY_IN_DEV` | `.env.local` (optional) | Set to `1` to report errors while developing |
+
+## Status and limits
+
+Everything above works end to end on the live site: rooms, sign-in, reading with words lighting up on both screens,
+help words, cheers, talking, the progress card, history, and stories from a link.
+
+- The stories and listening are set up for English.
+- Talking uses public STUN servers only, so two people behind very strict networks may not connect their voices.
+  Reading together still works without it.
+- Links to Project Gutenberg are turned away, since that site asks apps not to read it. Wikisource and other story
+  pages work.
+
+## Next steps
+
+- **More stories on the shelf**, chosen by reading level.
+- **A relay server for talking**, so voice connects on every network.
+- **Progress over weeks**, so a family can watch the pace and the practice words change.
+- **More languages** for children reading in two of them.
+
+## Repository
+
+| Path | What it is |
+|---|---|
+| `convex/` | The backend: schema, rooms, listening tokens, story import, voice signalling, limits, crons |
+| `src/` | The React app: home, room, reader, listener, shelf, progress card, consent |
+| `src/lib/` | Following along, listening, voice, sign-in, error reports, progress helpers |
+| `public/pcm16-worklet.js` | Turns the microphone into 16 kHz audio for streaming |
+| `assets/` | README images; `assets/src/banner.html` renders the banner |
+| `hackathon.md` | The build log, with the files that prove each partner |
+| `SETUP.md` | From `git clone` to running |
+
+```bash
+npm test        # unit tests
+npm run lint    # types and lint
+npm run build   # production build
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE). The built-in stories are in the public domain.

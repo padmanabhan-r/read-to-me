@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- The README banner. Render at 2000x800 (see SETUP.md, "README images"); needs `npm install` for the fonts. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Afacad; font-weight: 400; src: url("../../node_modules/@fontsource/afacad/files/afacad-latin-400-normal.woff2"); }
+  @font-face { font-family: Afacad; font-weight: 700; src: url("../../node_modules/@fontsource/afacad/files/afacad-latin-700-normal.woff2"); }
+  @font-face { font-family: Andika; font-weight: 400; src: url("../../node_modules/@fontsource/andika/files/andika-latin-400-normal.woff2"); }
+  @font-face { font-family: Andika; font-weight: 700; src: url("../../node_modules/@fontsource/andika/files/andika-latin-700-normal.woff2"); }
+  :root { --paper: #f8f5e7; --ink: #1534a5; --pink: #f2207c; }
+  html, body { margin: 0; width: 2000px; height: 800px; overflow: hidden; }
+  body {
+    background: var(--paper) url("../../src/assets/book/paper.webp");
+    font-family: Afacad, sans-serif; color: var(--ink); position: relative;
+  }
+  .left { position: absolute; left: 110px; top: 96px; width: 860px; }
+  .mark { font-size: 54px; font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; }
+  .o { position: relative; }
+  .o svg { position: absolute; left: 50%; top: 56%; width: 0.26em; transform: translate(-50%, -50%); }
+  h1 { margin: 64px 0 0; font-size: 104px; line-height: 0.98; font-weight: 700; letter-spacing: -0.015em; }
+  h1 em { font-style: normal; color: var(--pink); }
+  p { margin: 34px 0 0; font-size: 34px; line-height: 1.35; max-width: 800px; }
+  .chips { margin-top: 40px; display: flex; gap: 16px; }
+  .chip { font-size: 25px; font-weight: 700; padding: 10px 24px; border-radius: 999px; border: 3px solid var(--ink); }
+  .chip.pink { background: var(--pink); border-color: var(--pink); color: #fffaf4; }
+  .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--pink); }
+  .card { position: absolute; border-radius: 22px; overflow: hidden; box-shadow: 14px 14px 0 var(--ink); border: 3px solid var(--ink); background: #fff; }
+  .card img { display: block; width: 100%; }
+  .child { left: 1020px; top: 150px; width: 760px; transform: rotate(-2.5deg); }
+  .grandma { left: 1650px; top: 150px; width: 270px; height: 560px; transform: rotate(4deg); border-radius: 30px; }
+  .grandma img { height: 100%; object-fit: cover; object-position: top; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="mark">Read T<span class="o">o<svg viewBox="0 0 10 9"><path d="M5 8.6 1 4.7A2.3 2.3 0 0 1 5 1.9a2.3 2.3 0 0 1 4 2.8Z" fill="#f2207c"/></svg></span>&nbsp;Me</div>
+    <h1>Grandma can hear<br>Sam read <em>tonight.</em></h1>
+    <p>A child reads a story aloud. Each word lights up as they say it, on their screen and on Grandma's phone far away.</p>
+    <div class="chips"><span class="chip pink">Words light up live</span><span class="chip">Hear each other</span><span class="chip">A card after every story</span></div>
+  </div>
+  <div class="card child"><img src="../screens/reading-child.jpg" alt=""></div>
+  <div class="card grandma"><img src="../screens/reading-grandma.jpg" alt=""></div>
+  <div class="rule"></div>
+</body>
+</html>
