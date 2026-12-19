@@ -37,7 +37,7 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
           {room.readerName} read {reading.title}
         </h1>
 
-        <dl className="mt-6 grid grid-cols-3 gap-3">
+        <dl className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
           <Stat label="words read aloud" value={String(reading.wordsRead)} />
           <Stat label="of reading" value={minutesLabel(reading.readingMs)} />
           <Stat label="words a minute" value={wpm ? String(wpm) : "–"} />
@@ -88,9 +88,9 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col rounded-xl bg-card p-4">
+    <div className="flex flex-col rounded-xl bg-card p-3 sm:p-4">
       <dt className="text-sm text-soft">{label}</dt>
-      <dd className="order-first text-2xl font-extrabold sm:text-3xl">{value}</dd>
+      <dd className="order-first text-xl leading-tight font-extrabold sm:text-3xl">{value}</dd>
     </div>
   );
 }
