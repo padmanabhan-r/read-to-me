@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { reportProblem } from "./sentry";
 
 // Live speech to text from the microphone, through AssemblyAI's streaming
 // service. The server hands out a short-lived token; the audio goes straight
@@ -126,10 +127,14 @@ export function useListening(options: {
       ws.onclose = (e) => {
         if (parts.current !== p) return;
         if (e.code === 1000 || e.code === 1005) stop();
-        else fail("Listening stopped. Tap the microphone to carry on.");
+        else {
+          reportProblem("listening", new Error(`Speech stream closed: ${e.code}`), e.reason);
+          fail("Listening stopped. Tap the microphone to carry on.");
+        }
       };
     } catch (err) {
       const denied = err instanceof DOMException && err.name === "NotAllowedError";
+      if (!denied && !(err instanceof Error && "data" in err)) reportProblem("listening", err);
       fail(
         denied
           ? "The microphone is blocked. Allow it in the browser's address bar, then try again."
