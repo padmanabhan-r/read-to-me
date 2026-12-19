@@ -124,3 +124,12 @@ the top of the screen; on a phone it sits above them. The name never wraps, even
 ### 2026-12-19 - 3041db5
 Stories brought in from a link share one drawing too: an open storybook with a path winding up out of its pages. A
 new story no longer arrives as a blank card on the shelf (`src/lib/pictures.tsx`).
+
+### 2026-12-19 - 37f1597
+Read To Me installs on a phone's home screen and opens without a browser bar, with its own icon: the blue book and
+pink heart. Opened from the home screen, it goes straight back to the last reading room that phone was in, so
+Grandma lands in Sam's room (`public/manifest.webmanifest`, `public/icons/`, `index.html`, `src/App.tsx`).
+
+### 2026-12-19 - af3cda1
+A signed-in grown-up sees who they are in the top corner: their photo or initial, and their first name. Tapping it
+shows the email they signed in with and Sign out (`src/Account.tsx`, `src/lib/grownUp.tsx`).
