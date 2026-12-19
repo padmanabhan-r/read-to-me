@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { useMutation, useQuery } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { errorText, newMemberKey, saveMemberKey } from "./lib/memberKey";
 
@@ -10,6 +10,7 @@ export function Home() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [imported, setImported] = useState<{ id: string; title: string; pages: number } | null>(null);
 
   async function open(e: FormEvent) {
     e.preventDefault();
@@ -25,6 +26,11 @@ export function Home() {
       setBusy(false);
     }
   }
+
+  const cards = [
+    ...(stories ?? []),
+    ...(imported ? [{ id: imported.id, title: imported.title, author: "From your link", pages: imported.pages }] : []),
+  ];
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-16">
@@ -42,7 +48,7 @@ export function Home() {
         <fieldset>
           <legend className="text-lg font-bold">Pick a story</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {(stories ?? []).map((s) => (
+            {cards.map((s) => (
               <label
                 key={s.id}
                 className="cursor-pointer rounded-2xl border-2 border-line bg-card p-4 transition-colors has-[:checked]:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky"
@@ -60,6 +66,12 @@ export function Home() {
               </label>
             ))}
           </div>
+          <FromLink
+            onImported={(story) => {
+              setImported(story);
+              setStoryId(story.id);
+            }}
+          />
         </fieldset>
 
         <label className="grid max-w-sm gap-2 text-lg font-bold">
@@ -100,5 +112,65 @@ export function Home() {
         ))}
       </ol>
     </section>
+  );
+}
+
+function visitorKey() {
+  const name = "read-to-me:visitor";
+  const existing = localStorage.getItem(name);
+  if (existing) return existing;
+  const key = crypto.randomUUID();
+  localStorage.setItem(name, key);
+  return key;
+}
+
+// A grown-up can bring in any story from a web page.
+function FromLink({ onImported }: { onImported: (story: { id: string; title: string; pages: number }) => void }) {
+  const fromLink = useAction(api.importStory.fromLink);
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function bring() {
+    setBusy(true);
+    setError(null);
+    try {
+      const story = await fromLink({ url, visitorKey: visitorKey() });
+      onImported({ id: story.storyId, title: story.title, pages: story.pages });
+      setUrl("");
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-4">
+      <label htmlFor="story-link" className="text-soft">
+        Or bring in a story from a web page
+      </label>
+      <div className="mt-2 flex max-w-xl flex-wrap gap-2">
+        <input
+          id="story-link"
+          type="url"
+          inputMode="url"
+          className="h-12 min-w-0 flex-1 rounded-xl border-2 border-line bg-card px-4 focus:border-ink focus:outline-none"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="https://en.wikisource.org/wiki/…"
+          autoComplete="off"
+        />
+        <button
+          type="button"
+          className="h-12 rounded-xl border-2 border-ink px-4 font-bold disabled:opacity-50"
+          disabled={busy || !url.trim()}
+          onClick={() => void bring()}
+        >
+          {busy ? "Reading the page…" : "Bring it in"}
+        </button>
+      </div>
+      {error && <p className="mt-2 text-red-700">{error}</p>}
+    </div>
   );
 }

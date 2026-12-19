@@ -9,10 +9,12 @@
  */
 
 import type * as crons from "../crons.js";
+import type * as importStory from "../importStory.js";
 import type * as limits from "../limits.js";
 import type * as presence from "../presence.js";
 import type * as rooms from "../rooms.js";
 import type * as stories from "../stories.js";
+import type * as stories_store from "../stories_store.js";
 import type * as voice from "../voice.js";
 
 import type {
@@ -23,10 +25,12 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   crons: typeof crons;
+  importStory: typeof importStory;
   limits: typeof limits;
   presence: typeof presence;
   rooms: typeof rooms;
   stories: typeof stories;
+  stories_store: typeof stories_store;
   voice: typeof voice;
 }>;
 
