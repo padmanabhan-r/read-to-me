@@ -32,6 +32,7 @@ type Env = {
   readonly CONVEX_SITE_URL: string;
   readonly ASSEMBLYAI_API_KEY: string;
   readonly FIRECRAWL_API_KEY: string | undefined;
+  readonly WORKOS_CLIENT_ID: string;
 };
 
 /**

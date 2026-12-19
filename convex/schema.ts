@@ -16,6 +16,8 @@ export default defineSchema({
   rooms: defineTable({
     code: v.string(),
     readerName: v.string(),
+    // The grown-up who made the room, as WorkOS knows them.
+    ownerId: v.string(),
     // A built-in story's id, or an imported story's document id. Empty while
     // the family is choosing from the shelf.
     storyId: v.optional(v.string()),
@@ -27,7 +29,8 @@ export default defineSchema({
     lastActive: v.number(),
   })
     .index("by_code", ["code"])
-    .index("by_lastActive", ["lastActive"]),
+    .index("by_lastActive", ["lastActive"])
+    .index("by_ownerId", ["ownerId"]),
 
   // A person in a room, known by a key kept in their own browser, so nobody
   // needs an account.

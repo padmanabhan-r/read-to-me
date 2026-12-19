@@ -8,6 +8,8 @@ import staticHosting from "@convex-dev/static-hosting/convex.config";
 const app = defineApp({
   httpPrefix: "/api",
   env: {
+    // Grown-ups sign in with WorkOS AuthKit.
+    WORKOS_CLIENT_ID: v.string(),
     // Live speech to text for the reader's voice.
     ASSEMBLYAI_API_KEY: v.string(),
     // Bringing a story in from a link.

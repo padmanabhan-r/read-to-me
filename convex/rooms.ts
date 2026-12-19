@@ -60,16 +60,74 @@ async function touch(ctx: MutationCtx, room: Doc<"rooms">) {
   if (Date.now() - room.lastActive > 60_000) await ctx.db.patch("rooms", room._id, { lastActive: Date.now() });
 }
 
+// The signed-in grown-up, or nobody.
+async function grownUp(ctx: QueryCtx) {
+  const identity = await ctx.auth.getUserIdentity();
+  return identity?.subject ?? null;
+}
+
+async function makeRoom(ctx: MutationCtx, ownerId: string, args: { readerName: string; memberKey: string }) {
+  const readerName = clean(args.readerName, 40, "The reader's name");
+  const code = newCode();
+  const roomId = await ctx.db.insert("rooms", { code, ownerId, readerName, page: 0, word: 0, lastActive: Date.now() });
+  await ctx.db.insert("members", { roomId, key: args.memberKey, name: readerName, role: "reader" });
+  return code;
+}
+
+// Only a signed-in grown-up makes a reading room; the child reads on the
+// device they make it on, and anyone they send the link to listens.
 export const create = mutation({
   args: { readerName: v.string(), memberKey: v.string() },
   handler: async (ctx, args) => {
+    const ownerId = await grownUp(ctx);
+    if (!ownerId) throw new ConvexError("Sign in to make a reading room");
+    const mine = await ctx.db
+      .query("rooms")
+      .withIndex("by_ownerId", (q) => q.eq("ownerId", ownerId))
+      .take(20);
+    if (mine.length >= 20) throw new ConvexError("That's a lot of reading rooms. Use one you already have.");
     const allowed = await limits.limit(ctx, "roomsGlobal");
     if (!allowed.ok) throw new ConvexError("Lots of reading rooms are opening right now. Try again in a few minutes.");
-    const readerName = clean(args.readerName, 40, "The reader's name");
-    const code = newCode();
-    const roomId = await ctx.db.insert("rooms", { code, readerName, page: 0, word: 0, lastActive: Date.now() });
-    await ctx.db.insert("members", { roomId, key: args.memberKey, name: readerName, role: "reader" });
-    return code;
+    return await makeRoom(ctx, ownerId, args);
+  },
+});
+
+// For automated checks on a development deployment only: run from the
+// command line, never from a browser.
+export const createForTest = internalMutation({
+  args: { readerName: v.string(), memberKey: v.string() },
+  handler: async (ctx, args) => await makeRoom(ctx, "test-grown-up", args),
+});
+
+// The signed-in grown-up's reading rooms, on any device.
+export const mine = query({
+  args: {},
+  handler: async (ctx) => {
+    const ownerId = await grownUp(ctx);
+    if (!ownerId) return [];
+    const rooms = await ctx.db
+      .query("rooms")
+      .withIndex("by_ownerId", (q) => q.eq("ownerId", ownerId))
+      .take(20);
+    return rooms
+      .sort((a, b) => b.lastActive - a.lastActive)
+      .map((r) => ({ code: r.code, readerName: r.readerName, lastActive: r.lastActive }));
+  },
+});
+
+// The grown-up who made a room can open it as the reader on another device,
+// a tablet, say, without sending themselves the link.
+export const readOnThisDevice = mutation({
+  args: { code: v.string(), memberKey: v.string() },
+  handler: async (ctx, { code, memberKey }) => {
+    const room = await roomByCode(ctx, code);
+    if ((await grownUp(ctx)) !== room.ownerId) throw new ConvexError("Only the grown-up who made this room can do that");
+    const existing = await ctx.db
+      .query("members")
+      .withIndex("by_room_and_key", (q) => q.eq("roomId", room._id).eq("key", memberKey))
+      .unique();
+    if (existing) await ctx.db.patch("members", existing._id, { role: "reader", name: room.readerName });
+    else await ctx.db.insert("members", { roomId: room._id, key: memberKey, name: room.readerName, role: "reader" });
   },
 });
 
@@ -123,11 +181,14 @@ export const get = query({
       .withIndex("by_room_and_key", (q) => q.eq("roomId", room._id))
       .take(MAX_MEMBERS + 1);
     const me = members.find((m) => m.key === memberKey) ?? null;
-    if (!me) return { readerName: room.readerName, me: null, members: [], story: null, page: 0, word: 0, reading: null };
+    const isOwner = (await grownUp(ctx)) === room.ownerId;
+    if (!me)
+      return { readerName: room.readerName, isOwner, me: null, members: [], story: null, page: 0, word: 0, reading: null };
     const story = room.storyId ? await findStory(ctx, room.storyId) : null;
     const reading = room.readingId ? await ctx.db.get("readings", room.readingId) : null;
     return {
       readerName: room.readerName,
+      isOwner,
       story: story && { id: story.id, title: story.title, author: story.author, source: story.source, pages: story.pages },
       page: room.page,
       word: room.word,

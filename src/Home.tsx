@@ -1,14 +1,22 @@
 import { FormEvent, useState } from "react";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { errorText, newMemberKey, rememberedRooms, saveMemberKey } from "./lib/memberKey";
+import { useGrownUp } from "./lib/grownUp";
 
 export function Home() {
   const create = useMutation(api.rooms.create);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [rooms] = useState(rememberedRooms);
+  const grownUp = useGrownUp();
+  const mine = useQuery(api.rooms.mine, grownUp.signedIn ? {} : "skip");
+  const [remembered] = useState(rememberedRooms);
+  // Rooms this grown-up made (from any device), then rooms this browser listens in on.
+  const rooms = [
+    ...(mine ?? []).map((r) => ({ code: r.code, readerName: r.readerName, role: "reader" as const })),
+    ...remembered.filter((r) => r.role === "listener" && !(mine ?? []).some((m) => m.code === r.code)),
+  ];
 
   async function open(e: FormEvent) {
     e.preventDefault();
@@ -55,6 +63,21 @@ export function Home() {
         </div>
       )}
 
+      {!grownUp.signedIn ? (
+        <div className="mt-10">
+          <button
+            className="h-14 rounded-2xl bg-ink px-8 text-lg font-bold text-paper disabled:opacity-50"
+            onClick={grownUp.signIn}
+            disabled={grownUp.loading}
+          >
+            Sign in to make a reading room
+          </button>
+          <p className="mt-3 max-w-xl text-soft">
+            A grown-up signs in once. Children and grandparents never need an account: Grandma just opens the link you
+            send her.
+          </p>
+        </div>
+      ) : (
       <form onSubmit={(e) => void open(e)} className="mt-10 grid gap-4">
         <label className="grid max-w-sm gap-2 text-lg font-bold">
           {rooms.length > 0 ? "Or make a new reading room. Who's reading?" : "Who's reading?"}
@@ -78,10 +101,11 @@ export function Home() {
           {error && <p className="mt-3 text-red-700">{error}</p>}
         </div>
       </form>
+      )}
 
       <ol className="mt-16 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
         {[
-          ["Make a reading room", "Say who's reading and send Grandma the link. It stays yours for every bedtime."],
+          ["Make a reading room", "A grown-up signs in and says who's reading. Send Grandma the link: it stays the same every bedtime."],
           ["Read and talk", "Each word lights up as your child says it. You hear each other the whole time."],
           ["See it grow", "After every story, a card shows the words read, the pace, and the words to practise."],
         ].map(([title, text], i) => (

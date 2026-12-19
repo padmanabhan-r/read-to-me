@@ -31,7 +31,7 @@ export function Room({ code }: { code: string }) {
       </section>
     );
   }
-  if (!room.me) return <Join code={code} memberKey={memberKey} readerName={room.readerName} />;
+  if (!room.me) return <Join code={code} memberKey={memberKey} readerName={room.readerName} isOwner={room.isOwner} />;
   return <InRoom code={code} memberKey={memberKey} room={room} />;
 }
 
@@ -175,8 +175,19 @@ function Invite({ code, readerName }: { code: string; readerName: string }) {
   );
 }
 
-function Join({ code, memberKey, readerName }: { code: string; memberKey: string; readerName: string }) {
+function Join({
+  code,
+  memberKey,
+  readerName,
+  isOwner,
+}: {
+  code: string;
+  memberKey: string;
+  readerName: string;
+  isOwner: boolean;
+}) {
   const join = useMutation(api.rooms.join);
+  const readHere = useMutation(api.rooms.readOnThisDevice);
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -188,6 +199,22 @@ function Join({ code, memberKey, readerName }: { code: string; memberKey: string
     } catch (err) {
       setError(errorText(err));
     }
+  }
+
+  if (isOwner) {
+    return (
+      <section className="mx-auto w-full max-w-xl px-5 py-12">
+        <h1 className="text-4xl leading-tight font-extrabold">{readerName}'s reading room</h1>
+        <p className="mt-3 text-lg text-soft">You made this room. Open it here for {readerName} to read on this device.</p>
+        <button
+          className="mt-8 h-14 w-full rounded-2xl bg-ink text-xl font-bold text-paper"
+          onClick={() => void readHere({ code, memberKey }).catch((err: unknown) => setError(errorText(err)))}
+        >
+          {readerName} reads here
+        </button>
+        {error && <p className="mt-3 text-red-700">{error}</p>}
+      </section>
+    );
   }
 
   return (
