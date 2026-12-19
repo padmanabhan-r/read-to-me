@@ -8,12 +8,12 @@
 - **Frontend:** Convex static hosting
 - **Convex deployment:** https://charming-swordfish-258.convex.cloud
 - **Components:** presence, rate-limiter, static-hosting
-- **Partner stack:** convex, assemblyai, firecrawl
+- **Partner stack:** convex, workos, assemblyai, firecrawl, sentry
 - **Convex features:** schema, queries, mutations, actions, components, crons, typed environment variables
-- **Auth:** none
+- **Auth:** WorkOS AuthKit, through Convex's WorkOS integration (grown-ups only; grandparents join by link)
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-19T11:21:15Z
+- **Last updated:** 2026-12-19T13:20:00Z
 
 ## Partner evidence
 
@@ -24,6 +24,12 @@
 - **AssemblyAI:** live speech to text for the reader's voice. A Convex action mints a short-lived streaming token;
   the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears (`convex/voice.ts`,
   `src/lib/useListening.ts`, `public/pcm16-worklet.js`)
+- **WorkOS:** grown-ups sign in with AuthKit before making a reading room, and their rooms are kept for them.
+  Convex checks the WorkOS token on every call that makes or manages a room (`convex.json`, `convex/auth.config.ts`,
+  `convex/rooms.ts`, `src/main.tsx`, `src/lib/grownUp.tsx`)
+- **Sentry:** errors from families' devices (the microphone, speech, the live voice, reading) are reported to Sentry
+  with the room code taken out and no personal details (`src/lib/sentry.ts`, `src/main.tsx`, `src/lib/useVoice.ts`,
+  `src/lib/useListening.ts`)
 - **Firecrawl:** brings in a story from a web page a grown-up chooses. A Convex action scrapes the page to
   markdown, and the story's own lines become short pages to read aloud (`convex/importStory.ts`,
   `convex/storyText.ts`)
@@ -64,3 +70,34 @@ recorded voice lit all 36 words of page 1 on the grandparent's phone-size screen
 a cheer reached the reader, and a story brought in from a Wikisource link opened as a room
 (`convex/convex.config.ts`, `package.json`).
 
+### 2026-12-19 - 75e0191
+Family reading rooms. Each room keeps a bookshelf: the stories it has read and the ones it brought in. The two
+people can turn on talking and hear each other while the child reads, with the voice going straight between their
+browsers and Convex passing the connection details. When a story ends, both screens show a progress card: words read
+aloud, minutes, words a minute and words to practise, and the room's history adds the reading. Checked with two
+browsers and a recorded reader: voice connected both ways, all six pages turned, and the card and history appeared
+on both screens (`convex/signals.ts`, `convex/rooms.ts`, `src/lib/useVoice.ts`, `src/ProgressCard.tsx`,
+`src/Shelf.tsx`, `src/lib/progress.ts`).
+
+### 2026-12-19 - 8299d0d
+Errors from families' devices are reported to Sentry: the microphone, speech, the live voice and reading each say
+where they came from. Room codes are removed from the page address and no personal details are sent. A test error
+from the live site reached Sentry (`src/lib/sentry.ts`, `src/main.tsx`).
+
+### 2026-12-19 - 1e52d1d
+Grown-ups sign in with WorkOS to make a reading room, and their rooms are listed for them next time. Grandparents
+still need no account: they open the link and say what the child calls them. Only the grown-up who made a room can
+read in it from a new device (`convex.json`, `convex/auth.config.ts`, `convex/rooms.ts`, `src/lib/grownUp.tsx`,
+`src/Room.tsx`).
+
+### 2026-12-19 - a8116d3
+A new look. The home page is an open picture book: on the left page a child reads to a tablet at bedtime, on the
+right Grandma follows the same page on her phone in the morning, and the line of the story lights up word by word on
+both pages, as the app does. It holds still for anyone who prefers less motion. On a phone the pages stack. Every
+other screen now prints in the same two inks, blue and pink, on paper, with a story font made for early readers
+(`src/Home.tsx`, `src/index.css`, `src/Wordmark.tsx`, `src/assets/book/`).
+
+### 2026-12-19 - c70ec61
+Rooms made before sign-in keep working on the live site, without an owner. The new version is live, and a full
+reading with two browsers passed on it: the story read to the end, a help word reached the reader, and the progress
+card and history appeared on both screens (`convex/schema.ts`, `convex/rooms.ts`).
