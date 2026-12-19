@@ -15,6 +15,7 @@ import type * as presence from "../presence.js";
 import type * as rooms from "../rooms.js";
 import type * as stories from "../stories.js";
 import type * as stories_store from "../stories_store.js";
+import type * as storyText from "../storyText.js";
 import type * as voice from "../voice.js";
 
 import type {
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   rooms: typeof rooms;
   stories: typeof stories;
   stories_store: typeof stories_store;
+  storyText: typeof storyText;
   voice: typeof voice;
 }>;
 
