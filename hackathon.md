@@ -3,23 +3,24 @@
 - **Project:** Read To Me
 - **Event:** Build Break
 - **What it does:** A child reads a story aloud and each word lights up as they say it, on their screen and on the screen of a grandparent far away, who can cheer and help with a tricky word.
-- **Live app:** not deployed
-- **Repo:** private
-- **Frontend:** not deployed
-- **Convex deployment:** not deployed
-- **Components:** presence, rate-limiter
+- **Live app:** https://charming-swordfish-258.convex.site
+- **Repo:** https://github.com/padmanabhan-r/read-to-me
+- **Frontend:** Convex static hosting
+- **Convex deployment:** https://charming-swordfish-258.convex.cloud
+- **Components:** presence, rate-limiter, static-hosting
 - **Partner stack:** convex, assemblyai, firecrawl
 - **Convex features:** schema, queries, mutations, actions, components, crons, typed environment variables
 - **Auth:** none
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-19T11:17:26Z
+- **Last updated:** 2026-12-19T11:21:15Z
 
 ## Partner evidence
 
 - **Convex:** reading rooms joined by link, presence for both people, the reader's live place in the story, cheers and
   help words, rate limits, and an hourly clean-up of old rooms (`convex/schema.ts`, `convex/rooms.ts`,
-  `convex/presence.ts`, `convex/limits.ts`, `convex/crons.ts`, `convex/convex.config.ts`)
+  `convex/presence.ts`, `convex/limits.ts`, `convex/crons.ts`, `convex/convex.config.ts`), and the site itself, served
+  from the deployment by the static hosting component (`convex/convex.config.ts`, `package.json`)
 - **AssemblyAI:** live speech to text for the reader's voice. A Convex action mints a short-lived streaming token;
   the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears (`convex/voice.ts`,
   `src/lib/useListening.ts`, `public/pcm16-worklet.js`)
@@ -55,4 +56,11 @@ own name. Checked in the browser with The Story of the Three Little Pigs from Wi
 already chosen, with 23 pages from "Once upon a time when pigs spoke rhyme" to the wolf in the pot, and a Project
 Gutenberg link was turned away with a plain message. 19 tests pass (`convex/storyText.ts`,
 `convex/storyText.test.ts`, `convex/importStory.ts`).
+
+### 2026-12-19 - eae2e1b
+Read To Me is live at https://charming-swordfish-258.convex.site, served by Convex itself through the static hosting
+component, with the backend on the production deployment. Checked on the live site with two browsers: a reader's
+recorded voice lit all 36 words of page 1 on the grandparent's phone-size screen and turned the page, a help word and
+a cheer reached the reader, and a story brought in from a Wikisource link opened as a room
+(`convex/convex.config.ts`, `package.json`).
 
