@@ -176,3 +176,17 @@ a { text-underline-offset: 0.18em; }
   .word-read, .nudge-pop { animation: none; }
   .story-line .w-text, .screen .w-text { transition: none; }
 }
+
+/* Who is signed in, top right: a face (photo or initial) and a first name; tapping opens the email and Sign out. */
+.account-link { font-weight: 600; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: underline dotted var(--color-pink); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.account { position: relative; z-index: 20; }
+.book .at-signin.account { text-decoration: none; overflow: visible; }
+.account summary { display: flex; align-items: center; gap: 0.45em; min-height: 44px; list-style: none; cursor: pointer; font-weight: 600; }
+.account summary::-webkit-details-marker { display: none; }
+.account-face { display: inline-grid; place-items: center; flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-weight: 700; object-fit: cover; box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-pink); }
+.account-name { max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 240px; max-width: min(320px, calc(100vw - 32px)); padding: 14px 16px 16px; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-card); box-shadow: 4px 4px 0 rgb(21 52 165 / 0.14); font-size: 16px; line-height: 1.35; text-align: left; }
+.account-who { margin: 0; font-size: 14px; font-weight: 500; color: var(--color-soft); }
+.account-email { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.account-out { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 2px solid var(--color-ink); border-radius: 10px; background: var(--color-paper); color: var(--color-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.account-out:hover { background: var(--color-glow); }

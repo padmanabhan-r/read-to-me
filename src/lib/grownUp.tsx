@@ -8,7 +8,9 @@ export function useGrownUp() {
   return {
     loading: isLoading,
     signedIn: isAuthenticated,
-    name: user?.firstName || user?.email || "",
+    name: user?.firstName || user?.email?.split("@")[0] || "",
+    email: user?.email ?? "",
+    picture: user?.profilePictureUrl ?? "",
     signIn: () => void signIn({ state: { returnTo: window.location.pathname } }),
     signOut: () => signOut({ returnTo: window.location.origin }),
   };

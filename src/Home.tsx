@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { errorText, newMemberKey, rememberedRooms, saveMemberKey } from "./lib/memberKey";
 import { useGrownUp } from "./lib/grownUp";
+import { Account } from "./Account";
 import { Wordmark } from "./Wordmark";
 import samPicture from "./assets/book/sam.webp";
 import grandmaPicture from "./assets/book/grandma.webp";
@@ -127,16 +128,7 @@ export function Home() {
       <div className="book">
         <img className="at-gutter" src={gutter} alt="" />
         <Wordmark className="at-wordmark" />
-        {!grownUp.loading &&
-          (grownUp.signedIn ? (
-            <button className="at-signin" onClick={() => void grownUp.signOut()}>
-              Sign out
-            </button>
-          ) : (
-            <button className="at-signin" onClick={grownUp.signIn}>
-              Grown-ups: sign in
-            </button>
-          ))}
+        <Account className="at-signin" />
 
         <h1 className="at-headline">Grandma can hear {reader} read tonight.</h1>
         <p className="at-subline">
