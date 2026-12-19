@@ -9,11 +9,13 @@
     "build": "npm run typecheck && vite build",
     "lint": "npm run typecheck && eslint .  --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "npx @convex-dev/static-hosting deploy"
   },
   "dependencies": {
     "@convex-dev/presence": "^0.4.1",
     "@convex-dev/rate-limiter": "^0.5.0",
+    "@convex-dev/static-hosting": "^0.2.2",
     "convex": "^1.52.0",
     "firecrawl": "^4.61.0",
     "react": "^19.3.1",
