@@ -41,7 +41,7 @@ export function Shelf({ code, memberKey, room }: { code: string; memberKey: stri
           isReader ? (
             <button
               key={s.id}
-              className="rounded-2xl border-2 border-line bg-card p-4 text-left hover:border-ink disabled:opacity-60"
+              className="rounded-xl border-2 border-ink/35 bg-card p-4 text-left hover:border-ink disabled:opacity-60"
               onClick={() => void open(s.id)}
               disabled={opening !== null}
             >
@@ -52,7 +52,7 @@ export function Shelf({ code, memberKey, room }: { code: string; memberKey: stri
               </span>
             </button>
           ) : (
-            <div key={s.id} className="rounded-2xl border-2 border-line bg-card p-4">
+            <div key={s.id} className="rounded-xl border-2 border-ink/35 bg-card p-4">
               <span className="block text-lg leading-snug font-bold">{s.title}</span>
               <span className="mt-1 block text-sm text-soft">{s.author}</span>
               <span className="mt-2 block text-sm text-soft">{s.pages} pages</span>
@@ -101,7 +101,7 @@ function AddStory({ code, memberKey }: { code: string; memberKey: string }) {
           id="story-link"
           type="url"
           inputMode="url"
-          className="h-12 min-w-0 flex-1 rounded-xl border-2 border-line bg-card px-4 focus:border-ink focus:outline-none"
+          className="h-12 min-w-0 flex-1 rounded-xl border-2 border-ink/35 bg-card px-4 focus:border-ink focus:outline-none"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="https://en.wikisource.org/wiki/…"
@@ -133,7 +133,7 @@ function ReadingSoFar({ code, memberKey }: { code: string; memberKey: string }) 
   const weekWords = week.reduce((n, r) => n + r.wordsRead, 0);
 
   return (
-    <div className="mt-10 border-t border-line pt-8">
+    <div className="mt-10 border-t border-ink/35 pt-8">
       <h2 className="text-2xl font-extrabold">Reading so far</h2>
       {week.length > 0 && (
         <p className="mt-1 text-lg text-soft">

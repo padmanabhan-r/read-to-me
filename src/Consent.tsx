@@ -10,7 +10,7 @@ export function GrownUpConsent({
   onAgree: () => void;
 }) {
   return (
-    <div className="rounded-3xl border-2 border-ink bg-card p-6">
+    <div className="rounded-xl border-2 border-ink bg-card p-6">
       <p className="text-xl font-extrabold">For a grown-up, before the microphone turns on</p>
       <ul className="mt-3 grid list-disc gap-2 pl-5 text-soft">
         <li>
@@ -23,7 +23,7 @@ export function GrownUpConsent({
           family's reading room.
         </li>
       </ul>
-      <button className="mt-5 h-14 rounded-2xl bg-ink px-6 text-lg font-bold text-paper" onClick={onAgree}>
+      <button className="mt-5 h-14 rounded-xl bg-pink px-6 text-lg font-bold text-white" onClick={onAgree}>
         I'm a grown-up. {action}
       </button>
     </div>

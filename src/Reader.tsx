@@ -154,7 +154,7 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
           </p>
         </div>
         <button
-          className="h-11 rounded-xl border-2 border-line px-4 font-bold"
+          className="h-11 rounded-xl border-2 border-ink/35 px-4 font-bold"
           onClick={() => {
             listening.stop();
             report(false);
@@ -165,13 +165,13 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
         </button>
       </div>
 
-      <div className="relative mt-6 rounded-3xl border-2 border-line bg-card p-6 sm:p-10">
+      <div className="relative mt-6 rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
         <StoryPage text={story.pages[page]} read={word} showNext={on} />
         <Nudges code={code} memberKey={memberKey} />
       </div>
 
       {finished ? (
-        <p className="mt-6 rounded-3xl bg-glow p-6 text-center text-3xl font-extrabold">The end!</p>
+        <p className="mt-6 rounded-xl bg-glow p-6 text-center text-3xl font-extrabold">The end!</p>
       ) : !consented ? (
         <div className="mt-6">
           <GrownUpConsent
@@ -186,8 +186,8 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
       ) : (
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <button
-            className={`flex h-16 items-center gap-3 rounded-2xl px-6 text-xl font-bold ${
-              on ? "bg-leaf text-white" : "bg-ink text-paper"
+            className={`flex h-16 items-center gap-3 rounded-xl px-6 text-xl font-bold ${
+              on ? "bg-leaf text-white" : "bg-pink text-white"
             }`}
             onClick={() => (on || listening.state === "starting" ? listening.stop() : void listening.start())}
             aria-pressed={on}
@@ -197,14 +197,14 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
           </button>
           <div className="ml-auto flex gap-2">
             <button
-              className="h-12 rounded-xl border-2 border-line px-4 font-bold disabled:opacity-40"
+              className="h-12 rounded-xl border-2 border-ink/35 px-4 font-bold disabled:opacity-40"
               onClick={() => goTo(page - 1)}
               disabled={page === 0}
             >
               Back
             </button>
             <button
-              className="h-12 rounded-xl border-2 border-line px-4 font-bold disabled:opacity-40"
+              className="h-12 rounded-xl border-2 border-ink/35 px-4 font-bold disabled:opacity-40"
               onClick={() => goTo(page + 1)}
               disabled={page === story.pages.length - 1}
             >
@@ -242,7 +242,7 @@ function Nudges({ code, memberKey }: { code: string; memberKey: string }) {
     <div className="pointer-events-none fixed inset-x-0 top-16 z-20 flex flex-col items-center gap-2 px-4" aria-live="polite">
       {showing.map((n) =>
         n.kind === "word" ? (
-          <div key={n.id} className="nudge-pop rounded-3xl bg-sky px-8 py-4 text-center text-white shadow-lg">
+          <div key={n.id} className="nudge-pop rounded-xl bg-sky px-8 py-4 text-center text-white shadow-lg">
             <p className="text-sm font-semibold opacity-90">{n.from} says this word is</p>
             <p className="font-story text-5xl font-bold">{n.text}</p>
           </div>

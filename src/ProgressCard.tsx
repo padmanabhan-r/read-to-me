@@ -31,7 +31,7 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-8 sm:py-12">
-      <div className="rounded-3xl bg-glow p-6 sm:p-10">
+      <div className="rounded-xl bg-glow p-6 sm:p-10">
         <p className="text-lg font-bold">The end!</p>
         <h1 className="mt-1 text-3xl leading-tight font-extrabold sm:text-4xl">
           {room.readerName} read {reading.title}
@@ -63,13 +63,13 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
       {isReader ? (
         <div className="mt-6 flex flex-wrap gap-3">
           <button
-            className="h-14 rounded-2xl bg-ink px-6 text-lg font-bold text-paper"
+            className="h-14 rounded-xl bg-pink px-6 text-lg font-bold text-white"
             onClick={() => void run(() => startReading({ code, memberKey, storyId: reading.storyId }))}
           >
             Read it again
           </button>
           <button
-            className="h-14 rounded-2xl border-2 border-ink px-6 text-lg font-bold"
+            className="h-14 rounded-xl border-2 border-ink px-6 text-lg font-bold"
             onClick={() => void run(() => closeBook({ code, memberKey }))}
           >
             Pick another story
@@ -88,7 +88,7 @@ export function ProgressCard({ code, memberKey, room }: { code: string; memberKe
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col rounded-2xl bg-card p-4">
+    <div className="flex flex-col rounded-xl bg-card p-4">
       <dt className="text-sm text-soft">{label}</dt>
       <dd className="order-first text-2xl font-extrabold sm:text-3xl">{value}</dd>
     </div>

@@ -99,7 +99,7 @@ function RoomBar({
   }
 
   return (
-    <div className="border-b border-line bg-card/60">
+    <div className="border-b border-ink/35 bg-card/60">
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
         <p className="font-bold">
           {isReader ? "Your reading room" : `${room.readerName}'s reading room`}
@@ -169,7 +169,7 @@ function Invite({ code, readerName }: { code: string; readerName: string }) {
   }
 
   return (
-    <button className="h-11 rounded-xl border-2 border-line bg-card px-4 font-bold" onClick={() => void share()}>
+    <button className="h-11 rounded-xl border-2 border-ink/35 bg-card px-4 font-bold" onClick={() => void share()}>
       {copied ? "Link copied" : "Invite"}
     </button>
   );
@@ -207,7 +207,7 @@ function Join({
         <h1 className="text-4xl leading-tight font-extrabold">{readerName}'s reading room</h1>
         <p className="mt-3 text-lg text-soft">You made this room. Open it here for {readerName} to read on this device.</p>
         <button
-          className="mt-8 h-14 w-full rounded-2xl bg-ink text-xl font-bold text-paper"
+          className="mt-8 h-14 w-full rounded-xl bg-pink text-xl font-bold text-white"
           onClick={() => void readHere({ code, memberKey }).catch((err: unknown) => setError(errorText(err)))}
         >
           {readerName} reads here
@@ -228,7 +228,7 @@ function Join({
         <label className="grid gap-2 text-lg font-bold">
           What does {readerName} call you?
           <input
-            className="h-14 rounded-xl border-2 border-line bg-card px-4 text-xl font-normal focus:border-ink focus:outline-none"
+            className="h-14 rounded-xl border-2 border-ink/35 bg-card px-4 text-xl font-normal focus:border-ink focus:outline-none"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Grandma, Nana, Dad…"
@@ -236,7 +236,7 @@ function Join({
             required
           />
         </label>
-        <button type="submit" className="h-14 rounded-2xl bg-ink text-xl font-bold text-paper">
+        <button type="submit" className="h-14 rounded-xl bg-pink text-xl font-bold text-white">
           Come in
         </button>
         {error && <p className="text-red-700">{error}</p>}

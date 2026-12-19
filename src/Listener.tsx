@@ -44,7 +44,7 @@ export function Listener({
         {readerHere ? "" : `. ${room.readerName} isn't here right now.`}
       </p>
 
-      <div className="mt-6 rounded-3xl border-2 border-line bg-card p-6 sm:p-10">
+      <div className="mt-6 rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
         <StoryPage
           text={story.pages[room.page]}
           read={room.word}
@@ -86,7 +86,7 @@ export function Cheers({ code, memberKey, readerName }: { code: string; memberKe
         {(cheers ?? []).map((c) => (
           <button
             key={c}
-            className="h-12 rounded-full border-2 border-line bg-card px-5 text-lg font-bold hover:border-sun"
+            className="h-12 rounded-full border-2 border-ink/35 bg-card px-5 text-lg font-bold hover:border-sun"
             onClick={() => void send(c)}
           >
             {c}

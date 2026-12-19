@@ -17,6 +17,8 @@
     "@convex-dev/rate-limiter": "^0.5.0",
     "@convex-dev/static-hosting": "^0.2.2",
     "@convex-dev/workos": "^0.0.3",
+    "@fontsource/afacad": "^5.3.1",
+    "@fontsource/andika": "^5.3.1",
     "@sentry/react": "^11.28.0",
     "@workos-inc/authkit-react": "^0.16.3",
     "convex": "^1.52.0",
