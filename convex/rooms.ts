@@ -57,7 +57,7 @@ export async function findStory(ctx: QueryCtx, storyId: string) {
 
 async function touch(ctx: MutationCtx, room: Doc<"rooms">) {
   // Activity keeps a room from being cleared; one write a minute is plenty.
-  if (Date.now() - room.lastActive > 60_000) await ctx.db.patch("rooms", room._id, { lastActive: Date.now() });
+  if (Date.now() - (room.lastActive ?? 0) > 60_000) await ctx.db.patch("rooms", room._id, { lastActive: Date.now() });
 }
 
 // The signed-in grown-up, or nobody.
@@ -110,8 +110,8 @@ export const mine = query({
       .withIndex("by_ownerId", (q) => q.eq("ownerId", ownerId))
       .take(20);
     return rooms
-      .sort((a, b) => b.lastActive - a.lastActive)
-      .map((r) => ({ code: r.code, readerName: r.readerName, lastActive: r.lastActive }));
+      .sort((a, b) => (b.lastActive ?? 0) - (a.lastActive ?? 0))
+      .map((r) => ({ code: r.code, readerName: r.readerName, lastActive: r.lastActive ?? 0 }));
   },
 });
 
