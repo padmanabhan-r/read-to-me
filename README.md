@@ -67,11 +67,11 @@ The [build log](hackathon.md) names the files that prove each partner.
 ## How it works
 
 1. **A grown-up makes a room.** They sign in with WorkOS, type who's reading, and get a reading room with its own
-   link. Their rooms are kept for them, so next time they are one tap away.
+   link. Their rooms are kept for them, so next time they are one tap away, and the top corner shows who is signed in.
 
 <img src="assets/screens/home.jpg" width="100%" alt="The home page: an open picture book. On the left page a child reads to a tablet at bedtime; on the right, Grandma follows the same line on her phone in the morning. The line of the story lights up word by word on both pages. Below, the form to make a reading room and three steps." />
 
-2. **Grandma opens the link.** She says what the child calls her, and she's in. No account, no app to install. Both
+2. **Grandma opens the link.** She says what the child calls her, and she's in. No account, no app store. She can add Read To Me to her home screen, and it opens straight into Sam's room. Both
    screens show who else is there, and Grandma sees the same bookshelf.
 
 <table>
@@ -237,7 +237,8 @@ help words, cheers, talking, the progress card, history, and stories from a link
 | `src/` | The React app: home, room, reader, listener, shelf, progress card, consent; `src/assets/stories/` holds the story drawings |
 | `src/lib/` | Following along, listening, voice, sign-in, error reports, progress helpers |
 | `public/pcm16-worklet.js` | Turns the microphone into 16 kHz audio for streaming |
-| `assets/` | README images; `assets/src/banner.html` renders the banner |
+| `public/manifest.webmanifest`, `public/icons/` | Installing on a phone's home screen |
+| `assets/` | README images; `assets/src/banner.html` renders the banner, `assets/src/app-icons.sh` the home-screen icons |
 | `hackathon.md` | The build log, with the files that prove each partner |
 | `SETUP.md` | From `git clone` to running |
 
