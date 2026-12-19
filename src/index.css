@@ -72,7 +72,7 @@ a { text-underline-offset: 0.18em; }
 .book .at-wordmark { left: 1.32%; top: 2.43%; height: 4.63%; display: flex; align-items: center; gap: 0; font-weight: 700; font-size: calc(72 * var(--u)); line-height: 1; text-decoration: none; letter-spacing: -0.01em; }
 .wordmark, .book .at-wordmark { display: inline-flex; align-items: center; line-height: 1; text-decoration: none; letter-spacing: -0.01em; color: var(--color-ink); }
 .wordmark-o { position: relative; }
-.wordmark-o svg { position: absolute; left: 50%; top: 56%; width: 0.26em; transform: translate(-50%, -50%); }
+.wordmark-o svg { position: absolute; left: 50%; top: 62%; width: 0.2em; transform: translate(-50%, -50%); }
 .book .at-signin { right: 2%; top: 2.43%; height: 3.24%; display: flex; align-items: center; font-size: calc(30 * var(--u)); font-weight: 600; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: underline dotted var(--color-pink); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .book .at-headline { left: 0; right: 0; top: 8.6%; text-align: center; font-weight: 700; font-size: calc(119 * var(--u)); line-height: 1; letter-spacing: -0.012em; }
 .book .at-subline { left: 0; right: 0; top: 17.65%; text-align: center; font-weight: 500; font-size: calc(40 * var(--u)); line-height: 1.12; }
