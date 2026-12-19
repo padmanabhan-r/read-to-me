@@ -81,11 +81,11 @@ The [build log](hackathon.md) names the files that prove each partner.
   </tr>
   <tr>
     <td valign="top"><img src="assets/screens/join.jpg" width="300" alt="On a phone: You're invited to Sam's reading room. What does Sam call you? A name box and a Come in button." /></td>
-    <td valign="top"><img src="assets/screens/grandma-shelf.jpg" width="300" alt="Grandma's phone showing Sam's bookshelf: three stories, and a box to bring one in from a web page." /></td>
+    <td valign="top"><img src="assets/screens/grandma-shelf.jpg" width="300" alt="Grandma's phone showing Sam's bookshelf: three stories, each with a drawing, and a box to bring one in from a web page." /></td>
   </tr>
 </table>
 
-3. **Pick a story, or bring one in.** Three public-domain stories are built in. A grown-up can paste a link to a
+3. **Pick a story, or bring one in.** Three public-domain stories are built in, each with its own drawing. A grown-up can paste a link to a
    story on the web, and Firecrawl brings it in as short pages to read aloud.
 
 <table>
@@ -108,7 +108,7 @@ The [build log](hackathon.md) names the files that prove each partner.
     <th width="50%">Then the words light up</th>
   </tr>
   <tr>
-    <td valign="top"><img src="assets/screens/consent.jpg" width="100%" alt="The first page of The Lion and the Mouse, with a panel below: For a grown-up, before the microphone turns on, three plain points, and a button: I'm a grown-up. Start listening." /></td>
+    <td valign="top"><img src="assets/screens/consent.jpg" width="100%" alt="The first page of The Lion and the Mouse, its drawing of the lion caught in a net beside the text, with a panel below: For a grown-up, before the microphone turns on, three plain points, and a button: I'm a grown-up. Start listening." /></td>
     <td valign="top"><img src="assets/screens/reading-child.jpg" width="100%" alt="Page 3 of The Lion and the Mouse on the reader's laptop: the words read so far are lit in pink and the next word is underlined." /></td>
   </tr>
 </table>
@@ -137,8 +137,8 @@ The [build log](hackathon.md) names the files that prove each partner.
     <th width="34%">And on Grandma's phone</th>
   </tr>
   <tr>
-    <td valign="top"><img src="assets/screens/card-child.jpg" width="100%" alt="The progress card: Sam read The Lion and the Mouse, 184 words read aloud, 1 minute, 146 words a minute, words to practise Pardon and tickled, and buttons to read it again or pick another story." /></td>
-    <td valign="top"><img src="assets/screens/card-grandma.jpg" width="300" alt="The same progress card on Grandma's phone, with cheer buttons below: Tell Sam how they did." /></td>
+    <td valign="top"><img src="assets/screens/card-child.jpg" width="100%" alt="The progress card, with the story's drawing: Sam read The Lion and the Mouse, 184 words read aloud, 1 minute, 146 words a minute, words to practise Pardon and tickled, and buttons to read it again or pick another story." /></td>
+    <td valign="top"><img src="assets/screens/card-grandma.jpg" width="300" alt="The same progress card and drawing on Grandma's phone, with cheer buttons below: Tell Sam how they did." /></td>
   </tr>
 </table>
 
@@ -185,7 +185,7 @@ aloud into the reader's microphone, the other was a phone-sized grandparent's sc
 | Fair use | `@convex-dev/rate-limiter` (`convex/limits.ts`) | Limits on listening, imports, new rooms and cheers, per room and across the app |
 | Tidying up | Convex crons (`convex/crons.ts`) | Rooms quiet for 60 days are cleared; old voice set-up messages every 10 minutes |
 | Hosting | `@convex-dev/static-hosting` | The site is served from the Convex deployment itself |
-| Look | React 19, Tailwind CSS 4, Afacad and Andika fonts (`src/index.css`, `src/Home.tsx`) | A picture book printed in two inks; Andika is a font made for early readers |
+| Look | React 19, Tailwind CSS 4, Afacad and Andika fonts (`src/index.css`, `src/Home.tsx`) | A picture book printed in two inks, with a drawing for each built-in story (`src/lib/pictures.tsx`); Andika is a font made for early readers |
 
 The app stores no audio and no transcript: only the place in the story, and a short summary of each reading.
 
@@ -234,7 +234,7 @@ help words, cheers, talking, the progress card, history, and stories from a link
 | Path | What it is |
 |---|---|
 | `convex/` | The backend: schema, rooms, listening tokens, story import, voice signalling, limits, crons |
-| `src/` | The React app: home, room, reader, listener, shelf, progress card, consent |
+| `src/` | The React app: home, room, reader, listener, shelf, progress card, consent; `src/assets/stories/` holds the story drawings |
 | `src/lib/` | Following along, listening, voice, sign-in, error reports, progress helpers |
 | `public/pcm16-worklet.js` | Turns the microphone into 16 kHz audio for streaming |
 | `assets/` | README images; `assets/src/banner.html` renders the banner |
