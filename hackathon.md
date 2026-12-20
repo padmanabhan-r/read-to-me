@@ -13,7 +13,7 @@
 - **Auth:** WorkOS AuthKit, through Convex's WorkOS integration (grown-ups only; grandparents join by link)
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-20T09:29:00Z
+- **Last updated:** 2026-12-20T09:54:00Z
 
 ## Partner evidence
 
@@ -162,3 +162,15 @@ practise. It uses the same story page as a real room and calls no server; the ho
 Checks on every push: type check, lint, the unit tests and a build run on GitHub (`.github/workflows/ci.yml`). A link
 to the app shared in a chat now shows a preview card with both screens (`index.html`, `public/og.jpg`). The partner
 evidence above now points to the exact lines.
+
+### 2026-12-20 - fb7f510
+See each other, and talk without getting in the way. Either side can turn a camera on or off during a call, and the
+other person's face sits in a corner while the story stays the main thing on screen; the video lane is set up with the
+call, so switching the camera needs no new connection, and like the voice it goes straight between the browsers
+(`src/lib/useVoice.ts`, `src/Call.tsx`). The listener holds a big button, or the space bar, to talk: their
+microphone opens only while it is held, so their voice can't light up the child's words, and the reader's screen shows
+"Grandma is talking…". Each screen now says whose it is ("Sam's screen: reading", "Grandma's screen: listening to
+Sam"), the reader's screen walks the grown-up through inviting, talking and picking a story, then says "Grown-up: tap
+Start reading" and, once it's listening, "Your turn, Sam!"; the listener's screen says what they're watching and how to
+help; the invitation reads "Sam wants to read to you" (`src/Guide.tsx`, `src/Reader.tsx`, `src/Room.tsx`,
+`src/Home.tsx`). The grown-up's panel now covers the camera too (`src/Consent.tsx`).
