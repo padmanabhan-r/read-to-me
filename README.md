@@ -6,6 +6,7 @@
 
 [![Watch the demo (2 min)](https://img.shields.io/badge/Watch_the_demo-2_min-c8281c?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/31rjuzMRFSw)
 [![Open the live app](https://img.shields.io/badge/Open_the_live_app-f2207c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://charming-swordfish-258.convex.site)
+[![See a reading, no sign-in](https://img.shields.io/badge/See_a_reading-no_sign--in-ff6fae?style=for-the-badge&logo=bookstack&logoColor=white)](https://charming-swordfish-258.convex.site/demo)
 [![Set up and run](https://img.shields.io/badge/Set_up_and_run-1534a5?style=for-the-badge&logo=gitbook&logoColor=white)](SETUP.md)
 [![Build log](https://img.shields.io/badge/Build_log-42509a?style=for-the-badge&logo=readdotcv&logoColor=white)](hackathon.md)
 
@@ -61,9 +62,11 @@ time.
 
 A grown-up signs in once and makes the reading room. Grandma needs nothing but the link.
 
-Built for **Build Break**, week 1. **For the judges:** the live app is at
-https://charming-swordfish-258.convex.site. Sign in as a grown-up, make a room, and open the invite link on a phone.
-The [build log](hackathon.md) names the files that prove each partner.
+Built for **Build Break**, week 1. **For the judges:** to see it in one click, open
+https://charming-swordfish-258.convex.site/demo. A reading plays on both screens side by side, with a hard word and a
+cheer, and needs no sign-in or microphone. To try it for real, open https://charming-swordfish-258.convex.site, sign in
+as a grown-up, make a room, and open the invite link on a phone. The [build log](hackathon.md) names the files that
+prove each partner.
 
 ## Watch it
 
@@ -181,7 +184,7 @@ aloud into the reader's microphone, the other was a phone-sized grandparent's sc
 |---|---|---|
 | Reading rooms | Convex queries and mutations (`convex/rooms.ts`, `convex/schema.ts`) | Rooms, members, the live page and word, cheers, help words, readings and history |
 | Who is here | `@convex-dev/presence` (`convex/presence.ts`) | Shows each person when the other is in the room |
-| Listening | AssemblyAI streaming v3, `assemblyai-stt-3-7-realtime` (`convex/voice.ts`, `src/lib/useListening.ts`, `public/pcm16-worklet.js`) | A Convex action mints a 60-second token; the browser streams 16 kHz audio and gets words back as they are said |
+| Listening | AssemblyAI streaming v3, `assemblyai-stt-3-7-realtime` (`convex/voice.ts`, `src/lib/useListening.ts`, `public/pcm16-worklet.js`) | A Convex action mints a 60-second token from `https://token.assemblyai.com/v1/token`; the browser streams 16 kHz audio to `wss://streaming.assemblyai.com/v3/ws` and gets words back as they are said. Called directly over HTTPS and WebSocket, with no SDK |
 | Following along | Own code (`src/lib/follow.ts`) | Matches heard words to the page forgivingly, so skipped, repeated and run-together words still follow |
 | Talking | WebRTC with Convex signalling (`src/lib/useVoice.ts`, `convex/signals.ts`) | Voice goes browser to browser; Convex passes the connection details |
 | Bringing in a story | Firecrawl (`convex/importStory.ts`, `convex/storyText.ts`) | Scrapes a page to markdown, keeps only the story, splits it into pages |

@@ -178,6 +178,9 @@ export function Home() {
             <p id="reader-name-hint" className="at-note">They read aloud on this screen. Then you send Grandma a link.</p>
           )}
         </form>
+        <a className="at-demo" href="/demo">
+          Watch a reading first
+        </a>
 
         <hr className="at-rule" />
 

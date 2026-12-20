@@ -99,6 +99,9 @@ open picture book: "Grandma can hear Sam read tonight."
 
 ## 7. Try it
 
+To see it before signing in, open http://localhost:5173/demo: a reading plays on both screens side by side, with
+no microphone.
+
 1. Type a reader's name and press **Make a reading room**. Sign in as a grown-up when asked; you come straight back
    and the room opens.
 2. Press **Invite**: it opens your device's share sheet, or copies the link. Open the link in a private window or a

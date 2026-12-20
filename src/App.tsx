@@ -1,6 +1,7 @@
 import { Home } from "./Home";
 import { Room } from "./Room";
 import { Account } from "./Account";
+import { Demo } from "./Demo";
 import { Wordmark } from "./Wordmark";
 import { rememberedRooms } from "./lib/memberKey";
 
@@ -14,8 +15,9 @@ if (window.location.pathname === "/" && new URLSearchParams(window.location.sear
 
 export default function App() {
   const match = window.location.pathname.match(/^\/r\/([a-z0-9]+)\/?$/);
+  const demo = /^\/demo\/?$/.test(window.location.pathname);
   // The home page is one open book and carries its own wordmark and sign-in.
-  if (!match) return <Home />;
+  if (!match && !demo) return <Home />;
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b-2 border-pink/70">
@@ -24,7 +26,7 @@ export default function App() {
           <Account />
         </nav>
       </header>
-      <main className="flex grow flex-col"><Room code={match[1]} /></main>
+      <main className="flex grow flex-col">{match ? <Room code={match[1]} /> : <Demo />}</main>
     </div>
   );
 }

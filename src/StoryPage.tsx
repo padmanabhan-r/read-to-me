@@ -9,11 +9,13 @@ export function StoryPage({
   read,
   showNext,
   onWord,
+  follow = true,
 }: {
   text: string;
   read: number;
   showNext: boolean;
   onWord?: (word: string, index: number) => void;
+  follow?: boolean;
 }) {
   // Follow the reading on a small screen: when the word being read is about to drop below the screen (a long page on
   // a phone), scroll gently so it sits a little above the middle. Nothing moves at the start of a page or while the
@@ -22,7 +24,7 @@ export function StoryPage({
   const shown = useRef(text);
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
+    if (!el || !follow) return;
     const h = window.innerHeight;
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     if (shown.current !== text) {
@@ -38,7 +40,7 @@ export function StoryPage({
     const r = word.getBoundingClientRect();
     if (r.top >= 0 && r.bottom <= h * 0.85) return;
     window.scrollBy({ top: r.top - h * 0.4, behavior });
-  }, [read, text]);
+  }, [read, text, follow]);
   let index = 0;
   // The story is for reading aloud, not selecting: a tap on a word must never start a text selection, which on a
   // phone opens the browser's own search sheet over the page.
