@@ -142,3 +142,8 @@ A tap on a story word never opens the phone browser's own search sheet: story wo
 Each person knows their part. The home page asks for the child's name and says they read aloud on that screen, then
 the grown-up sends Grandma a link. In the room, until someone joins, a line says the child reads aloud there and
 that Grandma, from the invite link, follows every word and can tap one to help (`src/Home.tsx`, `src/Room.tsx`).
+
+### 2026-12-20 - 2401677
+The page follows the reading. On Grandma's phone a long page runs past the bottom of the screen, so when the word
+being read is about to drop out of sight the page scrolls gently to bring it back up; a new page opens at its first
+line. Nothing moves while the word is in view, so a page that fits the screen stays still (`src/StoryPage.tsx`).
