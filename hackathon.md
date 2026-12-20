@@ -13,27 +13,29 @@
 - **Auth:** WorkOS AuthKit, through Convex's WorkOS integration (grown-ups only; grandparents join by link)
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-20T09:23:00Z
+- **Last updated:** 2026-12-20T09:29:00Z
 
 ## Partner evidence
 
 - **Convex:** reading rooms joined by link, presence for both people, the reader's live place in the story, cheers and
-  help words, rate limits, and an hourly clean-up of old rooms (`convex/schema.ts`, `convex/rooms.ts`,
-  `convex/presence.ts`, `convex/limits.ts`, `convex/crons.ts`, `convex/convex.config.ts`), and the site itself, served
-  from the deployment by the static hosting component (`convex/convex.config.ts`, `package.json`)
-- **AssemblyAI:** live speech to text for the reader's voice. A Convex action mints a short-lived streaming token;
-  the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears. The API is called
-  directly, with no SDK: the token from `https://token.assemblyai.com/v1/token` in `convex/voice.ts`, the audio over
-  `wss://streaming.assemblyai.com/v3/ws` in `src/lib/useListening.ts` (with `public/pcm16-worklet.js`)
-- **WorkOS:** grown-ups sign in with AuthKit before making a reading room, and their rooms are kept for them.
-  Convex checks the WorkOS token on every call that makes or manages a room (`convex.json`, `convex/auth.config.ts`,
-  `convex/rooms.ts`, `src/main.tsx`, `src/lib/grownUp.tsx`)
-- **Sentry:** errors from families' devices (the microphone, speech, the live voice, reading) are reported to Sentry
-  with the room code taken out and no personal details (`src/lib/sentry.ts`, `src/main.tsx`, `src/lib/useVoice.ts`,
-  `src/lib/useListening.ts`)
-- **Firecrawl:** brings in a story from a web page a grown-up chooses. A Convex action scrapes the page to
-  markdown, and the story's own lines become short pages to read aloud (`convex/importStory.ts`,
-  `convex/storyText.ts`)
+  help words, rate limits, and an hourly clean-up of old rooms. Components registered in `convex/convex.config.ts:19-21`
+  (presence, rate-limiter, static-hosting); presence used in `src/Room.tsx:39`; crons in `convex/crons.ts:5-6`; tables
+  in `convex/schema.ts`; rooms in `convex/rooms.ts`. The site itself is served from the deployment by the static
+  hosting component.
+- **AssemblyAI:** live speech to text for the reader's voice, called directly with no SDK. A Convex action mints a
+  short-lived token from `https://token.assemblyai.com/v1/token` (`convex/voice.ts:29`); the browser streams 16 kHz
+  audio to `wss://streaming.assemblyai.com/v3/ws` with the `assemblyai-stt-3-7-realtime` model
+  (`src/lib/useListening.ts:12`, `:92`, `:96`, with `public/pcm16-worklet.js`) and lights up each word it hears.
+- **WorkOS:** grown-ups sign in with AuthKit before making a reading room, and their rooms are kept for them. AuthKit in
+  `convex.json:6` and `src/main.tsx`; WorkOS tokens accepted in `convex/auth.config.ts:11-18`; Convex checks the
+  grown-up on every call that makes or manages a room (`convex/rooms.ts:65`, `src/lib/grownUp.tsx`).
+- **Sentry:** errors from families' devices (the microphone, speech, the live voice, reading) are reported with the
+  room code taken out and no personal details. Set up in `src/lib/sentry.ts:9`, reported at `src/lib/sentry.ts:27`,
+  called from `src/lib/useListening.ts`, `src/lib/useVoice.ts` and `src/lib/memberKey.ts`.
+- **Firecrawl:** brings in a story from a web page a grown-up chooses. A Convex action scrapes the page to markdown
+  with the Firecrawl SDK (`convex/importStory.ts:3`, `:42`, `:46`), and the story's own lines become short pages to
+  read aloud (`convex/storyText.ts`, tested in `convex/storyText.test.ts`).
+- **Checks:** type check, lint, unit tests and a build run on every push (`.github/workflows/ci.yml`).
 
 ## Log
 
@@ -155,3 +157,8 @@ child's laptop and Grandma's phone, at a child's reading pace: the words light u
 "swallow", Grandma taps it and it pops up big, a cheer arrives, and the story ends on what was read and the word to
 practise. It uses the same story page as a real room and calls no server; the home page links to it
 (`src/Demo.tsx`, `src/App.tsx`, `src/Home.tsx`, `src/StoryPage.tsx`).
+
+### 2026-12-20 - 8393d3d
+Checks on every push: type check, lint, the unit tests and a build run on GitHub (`.github/workflows/ci.yml`). A link
+to the app shared in a chat now shows a preview card with both screens (`index.html`, `public/og.jpg`). The partner
+evidence above now points to the exact lines.
