@@ -221,8 +221,9 @@ npm run dev
 
 ## Status and limits
 
-Everything above works end to end on the live site: rooms, sign-in, reading with words lighting up on both screens,
-help words, cheers, talking, the progress card, history, and stories from a link.
+Everything above works end to end. Rooms, sign-in, reading with words lighting up on both screens, help words,
+cheers, the progress card and history were checked on the live site. Talking and stories from a link were checked on
+the development deployment, which runs the same code; the live site has the keys for both.
 
 - The stories and listening are set up for English.
 - Talking uses public STUN servers only, so two people behind very strict networks may not connect their voices.

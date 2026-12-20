@@ -21,7 +21,9 @@ createRoot(document.getElementById("root")!, {
     <AuthKitProvider
       clientId={import.meta.env.VITE_WORKOS_CLIENT_ID as string}
       redirectUri={`${window.location.origin}/callback`}
-      // The session is kept in this browser, so sign-in works on the app's own address.
+      // The app is served from its Convex address, not a domain of its own, so AuthKit can't set its session cookie
+      // there. This mode keeps the grown-up's session in this browser instead; it is the documented setting for an
+      // app without a custom domain. Children and grandparents never sign in.
       devMode
       onRedirectCallback={({ state }) => {
         const back = typeof state?.returnTo === "string" ? state.returnTo : "/";
