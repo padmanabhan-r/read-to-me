@@ -3,7 +3,7 @@
 - **Project:** Read To Me
 - **Event:** Build Break
 - **What it does:** A child reads a story aloud and each word lights up as they say it, on their screen and on the screen of a grandparent far away, who can cheer and help with a tricky word.
-- **Live app:** https://charming-swordfish-258.convex.site
+- **Live app:** https://charming-swordfish-258.convex.site (a reading replayed on both screens, no sign-in: /demo)
 - **Repo:** https://github.com/padmanabhan-r/read-to-me
 - **Frontend:** Convex static hosting
 - **Convex deployment:** https://charming-swordfish-258.convex.cloud
@@ -13,7 +13,7 @@
 - **Auth:** WorkOS AuthKit, through Convex's WorkOS integration (grown-ups only; grandparents join by link)
 - **AI models:** assemblyai-stt-3-7-realtime
 - **Started:** 2026-12-19T07:39:19Z
-- **Last updated:** 2026-12-19T14:05:00Z
+- **Last updated:** 2026-12-20T09:23:00Z
 
 ## Partner evidence
 
@@ -22,8 +22,9 @@
   `convex/presence.ts`, `convex/limits.ts`, `convex/crons.ts`, `convex/convex.config.ts`), and the site itself, served
   from the deployment by the static hosting component (`convex/convex.config.ts`, `package.json`)
 - **AssemblyAI:** live speech to text for the reader's voice. A Convex action mints a short-lived streaming token;
-  the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears (`convex/voice.ts`,
-  `src/lib/useListening.ts`, `public/pcm16-worklet.js`)
+  the browser streams 16 kHz audio to the v3 streaming API and lights up each word it hears. The API is called
+  directly, with no SDK: the token from `https://token.assemblyai.com/v1/token` in `convex/voice.ts`, the audio over
+  `wss://streaming.assemblyai.com/v3/ws` in `src/lib/useListening.ts` (with `public/pcm16-worklet.js`)
 - **WorkOS:** grown-ups sign in with AuthKit before making a reading room, and their rooms are kept for them.
   Convex checks the WorkOS token on every call that makes or manages a room (`convex.json`, `convex/auth.config.ts`,
   `convex/rooms.ts`, `src/main.tsx`, `src/lib/grownUp.tsx`)
@@ -147,3 +148,10 @@ that Grandma, from the invite link, follows every word and can tap one to help (
 The page follows the reading. On Grandma's phone a long page runs past the bottom of the screen, so when the word
 being read is about to drop out of sight the page scrolls gently to bring it back up; a new page opens at its first
 line. Nothing moves while the word is in view, so a page that fits the screen stays still (`src/StoryPage.tsx`).
+
+### 2026-12-20 - 839229a
+A reading you can watch without signing in. /demo plays The Lion and the Mouse on both screens side by side, the
+child's laptop and Grandma's phone, at a child's reading pace: the words light up on both at once, the reader stalls on
+"swallow", Grandma taps it and it pops up big, a cheer arrives, and the story ends on what was read and the word to
+practise. It uses the same story page as a real room and calls no server; the home page links to it
+(`src/Demo.tsx`, `src/App.tsx`, `src/Home.tsx`, `src/StoryPage.tsx`).
