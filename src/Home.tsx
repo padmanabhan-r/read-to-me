@@ -175,7 +175,7 @@ export function Home() {
               {error}
             </p>
           ) : (
-            <p id="reader-name-hint" className="at-note">They read aloud on this screen. Then you send Grandma a link.</p>
+            <p id="reader-name-hint" className="at-note">For the grown-up beside your child. Grandma only opens your link.</p>
           )}
         </form>
         <a className="at-demo" href="/demo">

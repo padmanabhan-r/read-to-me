@@ -166,6 +166,16 @@ export function Reader({ code, memberKey, room }: { code: string; memberKey: str
         </button>
       </div>
 
+      {!finished && consented && (
+        <p
+          className={`mt-4 rounded-xl px-4 py-3 text-lg font-extrabold ${on ? "bg-glow/70" : "border-2 border-pink bg-card"}`}
+          role="status"
+        >
+          {on
+            ? `Your turn, ${room.readerName}! Read the words out loud. Each one lights up as you say it.`
+            : `Grown-up: tap Start reading below, then let ${room.readerName} read.`}
+        </p>
+      )}
       <div className="relative mt-6 flow-root rounded-xl bg-card p-6 shadow-[0_3px_22px_rgba(21,52,165,0.13)] sm:p-10">
         {page === 0 && <StoryPicture storyId={story.id} className="mb-6 sm:float-right sm:mb-4 sm:ml-8 sm:w-72" />}
         <StoryPage text={story.pages[page]} read={word} showNext={on} />

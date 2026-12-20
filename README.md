@@ -49,7 +49,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-1534a5?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-1534a5?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-1534a5?style=flat-square&logo=tailwindcss&logoColor=white)
-![WebRTC](https://img.shields.io/badge/WebRTC-voice-1534a5?style=flat-square&logo=webrtc&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-voice_and_camera-1534a5?style=flat-square&logo=webrtc&logoColor=white)
 
 </div>
 
@@ -122,8 +122,9 @@ prove each partner.
 </table>
 
 5. **Grandma follows, helps and cheers.** The same page lights up live on her phone. She taps a tricky word and it
-   pops up big on the child's screen. She can send a cheer, and with talking on the two hear each other, the voice
-   going straight between their browsers.
+   pops up big on the child's screen. She can send a cheer. With talking on, she holds a big button to talk, so her
+   voice never lights up a word by mistake, and either of them can turn a camera on to see the other's face in a
+   corner of the page. Voice and video go straight between their browsers.
 
 <table>
   <tr>
@@ -173,6 +174,7 @@ aloud into the reader's microphone, the other was a phone-sized grandparent's sc
 | Help word | Live site | Grandma tapped "Pardon," on page 2; it appeared big on the reader's screen |
 | Reading history | Live site | "This week: 1 story, 184 words read aloud" on the shelf afterwards |
 | Talking | Dev deployment | Voice connected both ways; audio arrived at both browsers (6,685 and 9,588 bytes in the first 2 seconds) |
+| Hold to talk and camera | Local build on the dev deployment, two browsers | Grandma's voice reached the reader only while she held the button (level 0.000 closed, 0.062 held, 0.000 let go); each saw the other's camera, and her tile went when she turned hers off |
 | Error reports | Live site | A test error from the page reached Sentry (HTTP 200) |
 | Bringing in a story | Dev deployment | A Wikisource link to The Story of the Three Little Pigs arrived on the shelf as 23 pages |
 | Steady story line | Live site and local build | While the home page's story line lit up word by word, no word moved: 390 px on the live site; 360, 390 and 1440 px locally |
@@ -186,7 +188,8 @@ aloud into the reader's microphone, the other was a phone-sized grandparent's sc
 | Who is here | `@convex-dev/presence` (`convex/presence.ts`) | Shows each person when the other is in the room |
 | Listening | AssemblyAI streaming v3, `assemblyai-stt-3-7-realtime` (`convex/voice.ts`, `src/lib/useListening.ts`, `public/pcm16-worklet.js`) | A Convex action mints a 60-second token from `https://token.assemblyai.com/v1/token`; the browser streams 16 kHz audio to `wss://streaming.assemblyai.com/v3/ws` and gets words back as they are said. Called directly over HTTPS and WebSocket, with no SDK |
 | Following along | Own code (`src/lib/follow.ts`) | Matches heard words to the page forgivingly, so skipped, repeated and run-together words still follow |
-| Talking | WebRTC with Convex signalling (`src/lib/useVoice.ts`, `convex/signals.ts`) | Voice goes browser to browser; Convex passes the connection details |
+| Talking and camera | WebRTC with Convex signalling (`src/lib/useVoice.ts`, `src/Call.tsx`, `convex/signals.ts`) | Voice and video go browser to browser; Convex passes the connection details. The listener holds to talk; a camera switches on and off without setting the call up again |
+| Guidance | `src/Guide.tsx`, `src/Reader.tsx` | Says on each screen who it belongs to and what to do next: the grown-up's few steps, then the child's turn |
 | Bringing in a story | Firecrawl (`convex/importStory.ts`, `convex/storyText.ts`) | Scrapes a page to markdown, keeps only the story, splits it into pages |
 | Grown-up sign-in | WorkOS AuthKit through Convex's WorkOS integration (`convex.json`, `convex/auth.config.ts`, `src/lib/grownUp.tsx`) | Only signed-in grown-ups make and manage rooms; Convex checks the token |
 | Error reports | Sentry React SDK (`src/lib/sentry.ts`) | Errors from the microphone, speech, voice and reading, with room codes removed and no personal details |
@@ -226,7 +229,7 @@ cheers, the progress card and history were checked on the live site. Talking and
 the development deployment, which runs the same code; the live site has the keys for both.
 
 - The stories and listening are set up for English.
-- Talking uses public STUN servers only, so two people behind very strict networks may not connect their voices.
+- Talking and the camera use public STUN servers only, so two people behind very strict networks may not connect.
   Reading together still works without it.
 - Links to Project Gutenberg are turned away, since that site asks apps not to read it. Wikisource and other story
   pages work.

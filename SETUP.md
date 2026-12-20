@@ -111,7 +111,9 @@ no microphone.
 4. In the first window, pick **The Lion and the Mouse**, read the grown-up panel, and press **I'm a grown-up. Start
    listening**. Allow the microphone and read the page aloud. The words light up in both windows.
 5. In the second window, tap a word: it shows up big on the reader's screen. Press a cheer.
-6. Press **Talk with …** in both windows to hear each other. Use headphones, or the two windows will echo.
+6. Press **Talk with …** in both windows. In the listener's window, hold **Hold to talk** (or the space bar) to speak;
+   the reader hears the listener only while it is held. Press **Camera on** in either window to see each other. Use
+   headphones, or the two windows will echo.
 7. Read to the end of the story to see the progress card on both screens.
 
 ## Put it online (optional)

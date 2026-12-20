@@ -11,6 +11,8 @@ import { Shelf } from "./Shelf";
 import { ProgressCard } from "./ProgressCard";
 import { GrownUpConsent } from "./Consent";
 import { useConsent } from "./lib/consent";
+import { HoldToTalk, VideoTiles } from "./Call";
+import { Guide } from "./Guide";
 
 export type RoomData = NonNullable<FunctionReturnType<typeof api.rooms.get>>;
 export type JoinedRoom = RoomData & { me: NonNullable<RoomData["me"]> };
@@ -54,7 +56,10 @@ function InRoom({ code, memberKey, room }: { code: string; memberKey: string; ro
   return (
     <>
       <RoomBar code={code} room={room} online={online} presenceLoaded={people !== undefined} voice={voice} />
-      {view}
+      <Guide room={room} online={online} voice={voice} />
+      <div className={voice.holdToTalk && voice.state === "on" ? "pb-28" : ""}>{view}</div>
+      <VideoTiles voice={voice} names={Object.fromEntries(room.members.map((m) => [m.id, m.name]))} />
+      {voice.holdToTalk && voice.state === "on" && <HoldToTalk voice={voice} readerName={room.readerName} />}
     </>
   );
 }
@@ -82,9 +87,13 @@ function RoomBar({
   const [consented, consent] = useConsent();
   const [asking, setAsking] = useState(false);
 
+  const talkingNow = others.filter((m) => voice.talking.includes(m.id)).map((m) => m.name);
   let voiceStatus = "";
   if (voice.state === "on") {
-    if (talkingWith.length > 0) voiceStatus = `Talking with ${talkingWith.join(" and ")}`;
+    if (talkingNow.length > 0) voiceStatus = `${talkingNow.join(" and ")} ${talkingNow.length > 1 ? "are" : "is"} talking…`;
+    else if (talkingWith.length > 0 && voice.holdToTalk)
+      voiceStatus = `Connected to ${talkingWith.join(" and ")}. Hold the pink button to talk; ${room.readerName} hears you only while you hold it.`;
+    else if (talkingWith.length > 0) voiceStatus = `Talking with ${talkingWith.join(" and ")}`;
     else if (partners.length === 0) voiceStatus = isReader ? "Your voice is on. Waiting for someone to join." : `Your voice is on. Waiting for ${room.readerName}.`;
     else if (partners.some((m) => m.voice)) voiceStatus = "Connecting…";
     else voiceStatus = `Your voice is on. Waiting for ${partnerNames} to turn theirs on.`;
@@ -102,7 +111,7 @@ function RoomBar({
     <div className="border-b border-ink/35 bg-card/60">
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
         <p className="font-bold">
-          {isReader ? "Your reading room" : `${room.readerName}'s reading room`}
+          {isReader ? `${room.readerName}'s screen: reading` : `${room.me.name}'s screen: listening to ${room.readerName}`}
         </p>
         {presenceLoaded && (
           <p className="flex items-center gap-2 text-soft" role="status">
@@ -110,17 +119,21 @@ function RoomBar({
             {here.length ? `${here.map((m) => m.name).join(", ")} ${here.length > 1 ? "are" : "is"} here` : "Nobody else here yet"}
           </p>
         )}
-        {presenceLoaded && isReader && !here.length && (
-          <p className="order-last basis-full text-ink">
-            {room.readerName} reads aloud here. Tap Invite to send Grandma the link: on her phone she follows every
-            word, and can tap one to help.
-          </p>
-        )}
         <div className="ml-auto flex flex-wrap items-center gap-2">
           {voice.state === "on" ? (
-            <button className="h-11 rounded-xl bg-leaf px-4 font-bold text-white" onClick={voice.stop} aria-pressed>
-              Stop talking
-            </button>
+            <>
+              <button
+                className="h-11 rounded-xl border-2 border-ink px-4 font-bold disabled:opacity-50"
+                onClick={() => (voice.cam === "on" ? voice.cameraOff() : void voice.cameraOn())}
+                disabled={voice.cam === "starting"}
+                aria-pressed={voice.cam === "on"}
+              >
+                {voice.cam === "starting" ? "Turning on…" : voice.cam === "on" ? "Camera off" : "Camera on"}
+              </button>
+              <button className="h-11 rounded-xl bg-leaf px-4 font-bold text-white" onClick={voice.stop} aria-pressed>
+                {voice.holdToTalk ? "Leave the call" : "Stop talking"}
+              </button>
+            </>
           ) : (
             <button
               className="h-11 rounded-xl border-2 border-ink px-4 font-bold disabled:opacity-50"
@@ -211,7 +224,10 @@ function Join({
     return (
       <section className="mx-auto w-full max-w-xl px-5 py-12">
         <h1 className="text-4xl leading-tight font-extrabold">{readerName}'s reading room</h1>
-        <p className="mt-3 text-lg text-soft">You made this room. Open it here for {readerName} to read on this device.</p>
+        <p className="mt-3 text-lg text-soft">
+          You made this room. This is the screen {readerName} reads aloud on, with you beside them. The person listening
+          opens the link you send them on their own phone.
+        </p>
         <button
           className="mt-8 h-14 w-full rounded-xl bg-pink text-xl font-bold text-white"
           onClick={() => void readHere({ code, memberKey }).catch((err: unknown) => setError(errorText(err)))}
@@ -225,10 +241,11 @@ function Join({
 
   return (
     <section className="mx-auto w-full max-w-xl px-5 py-12">
-      <p className="text-lg text-soft">You're invited to</p>
-      <h1 className="mt-1 text-4xl leading-tight font-extrabold">{readerName}'s reading room</h1>
+      <p className="text-lg text-soft">You're invited to listen</p>
+      <h1 className="mt-1 text-4xl leading-tight font-extrabold">{readerName} wants to read to you</h1>
       <p className="mt-3 text-lg text-soft">
-        Hear {readerName} read, follow every word as it lights up, and cheer them on.
+        {readerName} reads aloud on their own screen. On this one, every word lights up as it is said, and you can
+        help with a hard word or cheer them on. No account needed.
       </p>
       <form onSubmit={(e) => void onSubmit(e)} className="mt-8 grid gap-4">
         <label className="grid gap-2 text-lg font-bold">
