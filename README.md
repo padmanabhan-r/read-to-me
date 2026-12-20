@@ -4,6 +4,7 @@
 
 # Read To Me
 
+[![Watch the demo (2 min)](https://img.shields.io/badge/Watch_the_demo-2_min-c8281c?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/31rjuzMRFSw)
 [![Open the live app](https://img.shields.io/badge/Open_the_live_app-f2207c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://charming-swordfish-258.convex.site)
 [![Set up and run](https://img.shields.io/badge/Set_up_and_run-1534a5?style=for-the-badge&logo=gitbook&logoColor=white)](SETUP.md)
 [![Build log](https://img.shields.io/badge/Build_log-42509a?style=for-the-badge&logo=readdotcv&logoColor=white)](hackathon.md)
@@ -63,6 +64,10 @@ A grown-up signs in once and makes the reading room. Grandma needs nothing but t
 Built for **Build Break**, week 1. **For the judges:** the live app is at
 https://charming-swordfish-258.convex.site. Sign in as a grown-up, make a room, and open the invite link on a phone.
 The [build log](hackathon.md) names the files that prove each partner.
+
+## Watch it
+
+<a href="https://youtu.be/31rjuzMRFSw"><img src="assets/video-thumbnail.jpg" width="100%" alt="The Read To Me demo video: Sam reading at bedtime and Grandma in her morning kitchen, with the words: Far away, Grandma sees every word." /></a>
 
 ## How it works
 
