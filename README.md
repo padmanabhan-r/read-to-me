@@ -246,7 +246,7 @@ the development deployment, which runs the same code; the live site has the keys
 | Path | What it is |
 |---|---|
 | `convex/` | The backend: schema, rooms, listening tokens, story import, voice signalling, limits, crons |
-| `src/` | The React app: home, room, reader, listener, shelf, progress card, consent, and the replayed reading at `/demo` (`src/Demo.tsx`); `src/assets/stories/` holds the story drawings |
+| `src/` | The React app: home, room, reader, listener, shelf, progress card, consent, on-screen guidance (`src/Guide.tsx`), the call's hold-to-talk button and video tiles (`src/Call.tsx`), and the replayed reading at `/demo` (`src/Demo.tsx`); `src/assets/stories/` holds the story drawings |
 | `src/lib/` | Following along, listening, voice, sign-in, error reports, progress helpers |
 | `public/pcm16-worklet.js` | Turns the microphone into 16 kHz audio for streaming |
 | `public/manifest.webmanifest`, `public/icons/` | Installing on a phone's home screen |
